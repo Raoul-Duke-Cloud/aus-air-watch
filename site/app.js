@@ -42,18 +42,25 @@
   }
 
   // ---------- state ----------
-  const state = { pollutant: "overall", showModel: true, air: [], plumes: [], hotspots: [], incidents: [], meta: null };
+  const state = { pollutant: "overall", showModel: true, air: [], plumes: [], hotspots: [], incidents: [], meta: null,
+    grid: null, field: "none", plumeDays: 90, tab: "air" };
   const HOME = { center: [134, -27], zoom: innerWidth < 760 ? 2.3 : 3.1 };
   const $ = (id) => document.getElementById(id);
 
   // ---------- map ----------
   const GIBS = (layer, tms, date) =>
     `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${layer}/default/${date || "default"}/${tms}/{z}/{y}/{x}.png`;
-  const SAT = {
-    "sat-smoke": { layer: "MODIS_Combined_MAIAC_L2G_AerosolOpticalDepth", tms: "GoogleMapsCompatible_Level7", max: 7, key: "smoke", opacity: 0.75 },
-    "sat-no2": { layer: "TROPOMI_L2_Nitrogen_Dioxide_Tropospheric_Column", tms: "GoogleMapsCompatible_Level6", max: 6, key: "no2", opacity: 0.75 },
-    // Monthly average: a single day of AIRS only covers orbit strips, which shows as bands
-    "sat-methane": { layer: "AIRS_L3_Methane_400hPa_Volume_Mixing_Ratio_Monthly_Day", tms: "GoogleMapsCompatible_Level6", max: 6, key: "methane", opacity: 0.6 },
+  // Pollution fields from the CAMS model grid (data/grid.json). Daily satellite swaths were too gappy.
+  // Clean air stays transparent; colour builds as values rise
+  const WARM = [[0, [240, 200, 80, 0]], [0.2, [240, 200, 80, 0]], [0.35, [240, 190, 80, 0.3]], [0.6, [236, 140, 60, 0.55]], [0.85, [214, 80, 50, 0.7]], [1, [150, 40, 90, 0.82]]];
+  const FIELDS = {
+    none: { label: "Off" },
+    aod: { label: "Smoke & haze", unit: "aerosol optical depth", min: 0, max: 0.6, ramp: WARM, dp: 2 },
+    pm25: { label: "PM2.5", unit: "µg/m³", min: 0, max: 50, ramp: WARM, dp: 0 },
+    dust: { label: "Dust", unit: "µg/m³", min: 0, max: 250, ramp: [[0, [210, 160, 90, 0]], [0.1, [210, 160, 90, 0.3]], [1, [170, 90, 40, 0.8]]], dp: 0 },
+    no2: { label: "NO₂", unit: "µg/m³", min: 0, max: 8, ramp: [[0, [120, 160, 255, 0]], [0.15, [120, 160, 255, 0.3]], [0.6, [190, 110, 230, 0.6]], [1, [240, 80, 160, 0.8]]], dp: 1 },
+    co: { label: "CO", unit: "µg/m³", min: 60, max: 200, ramp: WARM, dp: 0 },
+    ch4: { label: "Methane", unit: "µg/m³ (relative)", auto: true, ramp: [[0, [40, 80, 140, 0.35]], [0.5, [95, 212, 230, 0.5]], [1, [235, 250, 255, 0.75]]], dp: 0 },
   };
   const FIRES_WMS = "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1" +
     "&LAYERS=VIIRS_NOAA20_Thermal_Anomalies_375m_All&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=true&SRS=EPSG%3A3857" +
@@ -99,25 +106,20 @@
   const empty = { type: "FeatureCollection", features: [] };
 
   function addLayers() {
-    const dates = (state.meta && state.meta.gibs_dates) || {};
-
-    // Satellite rasters sit under the labels
-    for (const [id, s] of Object.entries(SAT)) {
-      map.addSource(id, { type: "raster", tileSize: 256, maxzoom: s.max, tiles: [GIBS(s.layer, s.tms, dates[s.key])],
-        attribution: '<a href="https://earthdata.nasa.gov/gibs">NASA GIBS</a>' });
-      map.addLayer({ id, type: "raster", source: id, layout: { visibility: "none" }, paint: { "raster-opacity": s.opacity } }, "labels");
-    }
-    map.addSource("sat-fires", { type: "raster", tileSize: 256, tiles: [FIRES_WMS], maxzoom: 9 });
+    map.addSource("sat-fires", { type: "raster", tileSize: 256, tiles: [FIRES_WMS], maxzoom: 9,
+      attribution: 'Fires <a href="https://earthdata.nasa.gov/gibs">NASA VIIRS</a>' });
     map.addLayer({ id: "sat-fires", type: "raster", source: "sat-fires", layout: { visibility: "none" } }, "labels");
 
     // Methane plumes
     map.addSource("methane", { type: "geojson", data: empty });
     const plumeR = ["interpolate", ["linear"], ["sqrt", ["coalesce", ["get", "emission"], 200]], 10, 3, 30, 6, 70, 12, 110, 18];
+    // Recent plumes bright, older ones faded
+    const fade = (a, b) => ["interpolate", ["linear"], ["get", "days"], 0, a, 365, b];
     map.addLayer({ id: "methane-glow", type: "circle", source: "methane",
-      paint: { "circle-radius": ["*", plumeR, 2.2], "circle-color": "#5fd4e6", "circle-opacity": 0.12, "circle-blur": 1 } });
+      paint: { "circle-radius": ["*", plumeR, 2.2], "circle-color": "#5fd4e6", "circle-opacity": fade(0.18, 0.03), "circle-blur": 1 } });
     map.addLayer({ id: "methane", type: "circle", source: "methane",
-      paint: { "circle-radius": plumeR, "circle-color": "#5fd4e6", "circle-opacity": 0.55,
-        "circle-stroke-color": "#bff4fb", "circle-stroke-width": 1, "circle-stroke-opacity": 0.8 } });
+      paint: { "circle-radius": plumeR, "circle-color": "#5fd4e6", "circle-opacity": fade(0.75, 0.2),
+        "circle-stroke-color": "#bff4fb", "circle-stroke-width": 1, "circle-stroke-opacity": fade(0.9, 0.25) } });
 
     // Fire hotspots (older = dimmer)
     map.addSource("hotspots", { type: "geojson", data: empty });
@@ -187,9 +189,91 @@
     renderWorst();
   }
 
+  function renderPlumes() {
+    const now = Date.now();
+    const feats = [];
+    state.plumes.forEach((p, i) => {
+      const days = p.time ? (now - Date.parse(p.time)) / 864e5 : 9999;
+      if (days <= state.plumeDays) feats.push(pt(p.lon, p.lat, { i, emission: p.emission, days }));
+    });
+    map.getSource("methane")?.setData(fc(feats));
+    const n = $("plumeShown");
+    if (n) n.textContent = `${feats.length.toLocaleString("en-AU")} shown`;
+  }
+
+  // ---------- pollution field (canvas image over Australia) ----------
+  function rampColor(ramp, t) {
+    t = Math.max(0, Math.min(1, t));
+    for (let i = 1; i < ramp.length; i++) {
+      if (t <= ramp[i][0]) {
+        const [t0, c0] = ramp[i - 1], [t1, c1] = ramp[i];
+        const f = (t - t0) / (t1 - t0 || 1);
+        return c0.map((v, k) => v + (c1[k] - v) * f);
+      }
+    }
+    return ramp[ramp.length - 1][1];
+  }
+  const css = (c) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${c[3].toFixed(2)})`;
+
+  function fieldRange(key) {
+    const F = FIELDS[key];
+    if (!F.auto) return [F.min, F.max];
+    const vals = state.grid.fields[key].flat().filter((v) => v != null).sort((a, b) => a - b);
+    return [vals[Math.floor(vals.length * 0.05)], vals[Math.floor(vals.length * 0.97)]];
+  }
+
+  function renderField() {
+    const key = state.field;
+    const legend = $("fieldLegend");
+    if (key === "none" || !state.grid?.fields?.[key]) {
+      if (map.getLayer("field")) map.setLayoutProperty("field", "visibility", "none");
+      legend.hidden = true;
+      return;
+    }
+    const F = FIELDS[key], g = state.grid, grid = g.fields[key];
+    const [lo, hi] = fieldRange(key);
+    const R = g.lats.length, C = g.lons.length, S = 12;
+    const W = (C - 1) * S, H = (R - 1) * S;
+    const cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d");
+    const img = ctx.createImageData(W, H);
+    for (let y = 0; y < H; y++) {
+      const gy = (R - 1) * (1 - y / (H - 1)); // row 0 of the canvas is the northern edge
+      const r0 = Math.min(R - 2, Math.floor(gy)), fy = gy - r0;
+      for (let x = 0; x < W; x++) {
+        const gx = (C - 1) * (x / (W - 1));
+        const c0 = Math.min(C - 2, Math.floor(gx)), fx = gx - c0;
+        const a = grid[r0][c0], b = grid[r0][c0 + 1], c = grid[r0 + 1][c0], d = grid[r0 + 1][c0 + 1];
+        if (a == null || b == null || c == null || d == null) continue;
+        const v = (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy;
+        const col = rampColor(F.ramp, (v - lo) / (hi - lo || 1));
+        // soften the rectangle's edges over about one grid cell
+        const edge = Math.min(x, W - 1 - x, y, H - 1 - y) / (S * 1.5);
+        const o = (y * W + x) * 4;
+        img.data[o] = col[0]; img.data[o + 1] = col[1]; img.data[o + 2] = col[2]; img.data[o + 3] = col[3] * 255 * Math.min(1, edge);
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    const w = g.lons[0], e = g.lons[C - 1], s = g.lats[0], n = g.lats[R - 1];
+    const coords = [[w, n], [e, n], [e, s], [w, s]];
+    const url = cv.toDataURL("image/png");
+    if (map.getSource("field")) map.getSource("field").updateImage({ url, coordinates: coords });
+    else {
+      map.addSource("field", { type: "image", url, coordinates: coords });
+      map.addLayer({ id: "field", type: "raster", source: "field", paint: { "raster-resampling": "linear", "raster-fade-duration": 0 } }, "features");
+    }
+    map.setLayoutProperty("field", "visibility", state.tab === "air" ? "visible" : "none");
+    legend.hidden = false;
+    $("fieldRamp").style.background = `linear-gradient(90deg, ${F.ramp.map(([t, c]) => `${css([c[0], c[1], c[2], Math.max(c[3], 0.35)])} ${t * 100}%`).join(", ")})`;
+    $("fieldMin").textContent = lo.toFixed(F.dp);
+    $("fieldMax").textContent = hi.toFixed(F.dp) + "+";
+    $("fieldLabel").textContent = F.unit;
+  }
+
   function renderStatic() {
     const now = Date.now();
-    map.getSource("methane").setData(fc(state.plumes.map((p, i) => pt(p.lon, p.lat, { i, emission: p.emission }))));
+    renderPlumes();
     map.getSource("hotspots").setData(fc(state.hotspots.map((h, i) =>
       pt(h.lon, h.lat, { i, age: h.time ? Math.max(0, (now - Date.parse(h.time)) / 36e5) : 48 }))));
     map.getSource("incidents").setData(fc(state.incidents.map((x, i) => pt(x.lon, x.lat, { i, alert: x.alert || "" }))));
@@ -228,7 +312,19 @@
     }
     $("showModel").addEventListener("change", (e) => { state.showModel = e.target.checked; renderAir(); });
 
+    radioGroup($("fields"), Object.entries(FIELDS).map(([k, f]) => [k, f.label]), state.field, (k) => { state.field = k; renderField(); });
+
+    // Methane plumes: how far back to show
+    const methaneLabel = document.querySelector('input[data-layer="methane"]').closest("label");
+    const range = el("div", { class: "seg seg-small", role: "radiogroup", "aria-label": "Plume age" });
+    methaneLabel.after(range, el("p", { class: "fine plume-note", id: "plumeNote" }));
+    radioGroup(range, [[90, "Last 90 days"], [365, "12 months"], [99999, "All"]], state.plumeDays, (d) => { state.plumeDays = d; renderPlumes(); });
+    range.append(el("span", { class: "hint", id: "plumeShown" }));
+
     document.querySelectorAll("[data-layer]").forEach((cb) => cb.addEventListener("change", () => setLayer(cb.dataset.layer, cb.checked)));
+
+    document.querySelectorAll("[role=tab]").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
+    addEventListener("hashchange", () => setTab(location.hash === "#grid" ? "grid" : "air", true));
 
     $("projBtn").addEventListener("click", () => {
       const globe = map.getProjection()?.type === "globe";
@@ -245,9 +341,34 @@
     });
   }
 
+  function radioGroup(container, options, current, onPick) {
+    for (const [value, label] of options) {
+      container.append(el("button", { type: "button", role: "radio", "aria-checked": String(value === current), "data-v": String(value),
+        onclick: () => {
+          container.querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.v === String(value))));
+          onPick(value);
+        } }, label));
+    }
+  }
+
+  // Layer groups; grid.js registers its own
+  const GROUPS = { air: ["air-station", "air-model"], methane: ["methane", "methane-glow"] };
   function setLayer(name, on) {
-    const ids = { air: ["air-station", "air-model"], methane: ["methane", "methane-glow"] }[name] || [name];
+    const ids = GROUPS[name] || [name];
     for (const id of ids) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+    document.dispatchEvent(new CustomEvent("aaw:layer", { detail: { name, on } }));
+  }
+
+  // Each tab shows its own layers
+  function setTab(tab, fromHash) {
+    state.tab = tab;
+    document.querySelectorAll("[role=tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
+    document.querySelectorAll(".tab").forEach((p) => (p.hidden = p.id !== "tab-" + tab));
+    document.querySelectorAll("[data-layer]").forEach((cb) => setLayer(cb.dataset.layer, cb.checked && cb.closest(".tab").id === "tab-" + tab));
+    if (map.getLayer("field")) map.setLayoutProperty("field", "visibility", tab === "air" && state.field !== "none" ? "visible" : "none");
+    if (!fromHash) history.replaceState(null, "", tab === "grid" ? "#grid" : location.pathname + location.search);
+    $("panelBody").scrollTop = 0;
+    document.dispatchEvent(new CustomEvent("aaw:tab", { detail: tab }));
   }
 
   function scorePill(aqi) {
@@ -288,11 +409,15 @@
     $("fireSub").textContent = `${top ? `most in ${top[0]} · ` : ""}${state.incidents.length} NSW incidents${live ? `, ${live} with alerts` : ""}`;
 
     $("ch4Count").textContent = state.plumes.length.toLocaleString("en-AU");
-    const biggest = state.plumes.filter((p) => p.emission).sort((a, b) => b.emission - a.emission)[0];
     const coal = state.plumes.filter((p) => p.sector === "Coal mining").length;
-    $("ch4Sub").textContent = biggest
-      ? `largest ${biggest.emission.toLocaleString("en-AU")} kg/h · ${Math.round((coal / Math.max(1, state.plumes.length)) * 100)}% from coal mines`
+    const newest = state.plumes.reduce((a, p) => (p.time && p.time > a ? p.time : a), "");
+    const first = state.plumes.reduce((a, p) => (p.time && p.time < a ? p.time : a), "9");
+    const fmt = (t, o) => new Date(t).toLocaleDateString("en-AU", o);
+    $("ch4Sub").textContent = newest
+      ? `since ${fmt(first, { year: "numeric" })} · newest ${fmt(newest, { day: "numeric", month: "short" })} · ${Math.round((coal / Math.max(1, state.plumes.length)) * 100)}% coal mines`
       : "";
+    const note = $("plumeNote");
+    if (note && newest) note.textContent = `Satellites pass each site only occasionally, and Carbon Mapper publishes detections weeks later. The newest over Australia is from ${fmt(newest, { day: "numeric", month: "long", year: "numeric" })}. Older plumes are faded.`;
   }
 
   function ago(iso) {
@@ -315,9 +440,9 @@
     const d = m.gibs_dates || {};
     document.querySelectorAll("[data-date]").forEach((s) => {
       const v = d[s.dataset.date];
-      const opts = s.dataset.date === "methane" ? { month: "short", year: "numeric" } : { day: "numeric", month: "short" };
-      s.textContent = v ? new Date(v + "T00:00:00").toLocaleDateString("en-AU", opts) : "";
+      s.textContent = v ? new Date(v + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "short" }) : "";
     });
+    if (state.grid?.time_utc) $("fieldTime").textContent = "model " + ago(state.grid.time_utc + "Z");
   }
 
   // ---------- popups ----------
@@ -358,16 +483,24 @@
 
   function plumePopup(p) {
     if (!p) return null;
-    const date = p.time ? new Date(p.time).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" }) : "";
+    const date = p.time ? new Date(p.time).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" }) : "unknown date";
+    const days = p.time ? Math.round((Date.now() - Date.parse(p.time)) / 864e5) : null;
+    const age = days == null ? "" : days < 60 ? `${days} days ago` : days < 730 ? `${Math.round(days / 30)} months ago` : `${Math.round(days / 365)} years ago`;
+    const ll = `${p.lat.toFixed(4)},${p.lon.toFixed(4)}`;
     return el("div", { class: "pop" },
-      el("h3", {}, "Methane plume"), el("p", { class: "meta" }, `${p.sector} · seen ${date}`),
+      el("h3", {}, `Methane plume · ${date}`), el("p", { class: "meta" }, `${p.sector} · ${age}`),
       el("div", { class: "big" }, el("strong", {}, p.emission != null ? p.emission.toLocaleString("en-AU") : "–"), el("span", { class: "meta" }, "kg of methane per hour")),
       el("table", {}, el("tbody", {},
         p.uncertainty != null ? el("tr", {}, el("td", {}, "Uncertainty"), el("td", {}, `± ${p.uncertainty.toLocaleString("en-AU")} kg/h`), el("td")) : null,
         p.emission != null ? el("tr", {}, el("td", {}, "CO₂ equivalent*"), el("td", {}, `${Math.round(p.emission * 82.5 / 1000).toLocaleString("en-AU")} t/h`), el("td")) : null,
         el("tr", {}, el("td", {}, "Detected by"), el("td", {}, p.platform || "–"), el("td")),
-        p.wind != null ? el("tr", {}, el("td", {}, "Wind"), el("td", {}, `${p.wind} m/s`), el("td")) : null)),
-      el("p", { class: "note" }, "A snapshot at the moment of the overpass, not a continuous rate. *20-year warming potential (GWP20 = 82.5). Data: Carbon Mapper."));
+        p.wind != null ? el("tr", {}, el("td", {}, "Wind"), el("td", {}, `${p.wind} m/s`), el("td")) : null,
+        el("tr", {}, el("td", {}, "Location"), el("td", {}, ll), el("td")))),
+      el("p", { class: "note" },
+        el("a", { href: `https://www.google.com/maps/search/?api=1&query=${ll}`, target: "_blank", rel: "noopener" }, "See the site on a satellite map"),
+        " · ",
+        el("a", { href: "https://data.carbonmapper.org/", target: "_blank", rel: "noopener" }, "Carbon Mapper portal")),
+      el("p", { class: "note" }, "One detection at the moment of the overpass, not a continuous rate. Carbon Mapper doesn't name the facility. *20-year warming potential (GWP20 = 82.5)."));
   }
 
   function hotspotPopup(h) {
@@ -418,7 +551,8 @@
   }
 
   async function load() {
-    const [air, ch4, fires, meta] = await Promise.all(["air", "methane", "fires", "meta"].map(loadJSON));
+    const [air, ch4, fires, meta, grid] = await Promise.all(["air", "methane", "fires", "meta", "grid"].map(loadJSON));
+    state.grid = grid;
     state.air = air?.points || [];
     state.plumes = ch4?.plumes || [];
     state.hotspots = fires?.hotspots || [];
@@ -435,7 +569,14 @@
     renderAir();
     renderStats();
     renderUpdated();
+    renderField();
     if (!reduced) map.flyTo({ ...HOME, duration: 3500, curve: 1.2 });
     setInterval(renderUpdated, 60000);
+    window.AAW.ready = true;
+    document.dispatchEvent(new CustomEvent("aaw:ready"));
+    setTab(location.hash === "#grid" ? "grid" : "air", true);
   });
+
+  // Shared with grid.js
+  window.AAW = { map, el, ago, setLayer, GROUPS, HOME, state, toast, ready: false };
 })();

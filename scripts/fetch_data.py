@@ -12,6 +12,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -80,9 +81,6 @@ SECTORS = {
 }
 
 GIBS_LAYERS = {
-    "methane": "AIRS_L3_Methane_400hPa_Volume_Mixing_Ratio_Monthly_Day",
-    "no2": "TROPOMI_L2_Nitrogen_Dioxide_Tropospheric_Column",
-    "smoke": "MODIS_Combined_MAIAC_L2G_AerosolOpticalDepth",
     "fires": "VIIRS_NOAA20_Thermal_Anomalies_375m_All",
 }
 
@@ -251,6 +249,55 @@ def fetch_model(places):
     return out
 
 
+# --- Pollution fields: gap-free model grid over Australia ----------------------
+GRID_LATS = [round(-44 + 1.5 * i, 2) for i in range(24)]    # -44 .. -9.5
+GRID_LONS = [round(112 + 1.5 * i, 2) for i in range(29)]    # 112 .. 154
+GRID_VARS = {"aod": "aerosol_optical_depth", "pm25": "pm2_5", "no2": "nitrogen_dioxide",
+             "co": "carbon_monoxide", "ch4": "methane", "dust": "dust"}
+
+
+def fetch_grid():
+    """CAMS model values on a 1.5° grid. ~670 points, so it refreshes every 3 hours, not hourly."""
+    pts = [(la, lo) for la in GRID_LATS for lo in GRID_LONS]
+    values = {k: [] for k in GRID_VARS}
+    stamp = None
+    for i in range(0, len(pts), 100):
+        chunk = pts[i:i + 100]
+        q = {"latitude": ",".join(str(p[0]) for p in chunk), "longitude": ",".join(str(p[1]) for p in chunk),
+             "current": ",".join(GRID_VARS.values()), "timezone": "GMT"}
+        url = "https://air-quality-api.open-meteo.com/v1/air-quality?" + urllib.parse.urlencode(q)
+        # Free tier allows ~600 location-calls a minute, so pace the chunks
+        if i:
+            time.sleep(15)
+        for attempt in range(3):
+            try:
+                data = get_json(url, timeout=120)
+                break
+            except urllib.error.HTTPError as e:
+                if e.code != 429 or attempt == 2:
+                    raise
+                time.sleep(65)
+        if isinstance(data, dict):
+            data = [data]
+        for d in data:
+            c = d.get("current") or {}
+            stamp = stamp or c.get("time")
+            for k, v in GRID_VARS.items():
+                x = c.get(v)
+                values[k].append(None if x is None else round(x, 3 if k == "aod" else 1))
+    rows = len(GRID_LATS)
+    fields = {k: [v[r * len(GRID_LONS):(r + 1) * len(GRID_LONS)] for r in range(rows)] for k, v in values.items()}
+    return {"time_utc": stamp, "lats": GRID_LATS, "lons": GRID_LONS, "fields": fields}
+
+
+def grid_is_fresh(now):
+    try:
+        g = json.loads((OUT / "grid.json").read_text(encoding="utf8"))
+        return now - datetime.fromisoformat(g["generated"]) < timedelta(hours=2, minutes=50)
+    except Exception:
+        return False
+
+
 # --- Carbon Mapper methane plumes ---------------------------------------------
 def fetch_plumes():
     base = "https://api.carbonmapper.org/api/v1/catalog/plumes/annotated"
@@ -368,6 +415,18 @@ def main():
         model = []
         status["model"] = {"ok": False, "error": str(e)[:200]}
         print("Open-Meteo failed:", e, file=sys.stderr)
+
+    if grid_is_fresh(now):
+        status["grid"] = {"ok": True, "skipped": "refreshes every 3 hours"}
+    else:
+        try:
+            grid = fetch_grid()
+            grid["generated"] = now.isoformat()
+            (OUT / "grid.json").write_text(json.dumps(grid, separators=(",", ":")), encoding="utf8")
+            status["grid"] = {"ok": True, "as_of": grid["time_utc"]}
+        except Exception as e:
+            status["grid"] = {"ok": False, "error": str(e)[:200]}
+            print("grid failed:", e, file=sys.stderr)
 
     try:
         plumes = fetch_plumes()

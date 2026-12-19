@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aus Air Watch</title>
-<meta name="description" content="Live air quality, methane plumes and bushfires across Australia, updated hourly from government and satellite data.">
+<meta name="description" content="Live air quality, methane, bushfires and electricity grid emissions across Australia, from government and satellite data.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230b1214'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e3a857' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%235fd4e6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,81 +14,176 @@
 </head>
 <body>
 <div class="app">
-  <aside class="panel" id="panel" aria-label="Air quality controls">
+  <aside class="panel" id="panel" aria-label="Controls">
     <header class="brand">
       <div>
         <h1>Aus Air Watch</h1>
-        <p class="tagline">What Australia is breathing, right now</p>
+        <p class="tagline">What Australia is breathing and burning, right now</p>
       </div>
       <button class="sheet-toggle" id="sheetToggle" aria-expanded="true" aria-controls="panelBody">Hide</button>
     </header>
 
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button role="tab" id="tabBtn-air" aria-controls="tab-air" aria-selected="true" data-tab="air">Air &amp; fire</button>
+      <button role="tab" id="tabBtn-grid" aria-controls="tab-grid" aria-selected="false" data-tab="grid">Electricity grid</button>
+    </nav>
+
     <div class="panel-body" id="panelBody">
-      <p class="updated" id="updated">Loading live data…</p>
 
-      <section class="summary" aria-label="Right now">
-        <div class="stat stat-worst">
-          <span class="stat-label">Worst air now</span>
-          <span class="stat-value" id="worstName">–</span>
-          <span class="stat-sub" id="worstSub"></span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Fire hotspots, 72 h</span>
-          <span class="stat-value" id="fireCount">–</span>
-          <span class="stat-sub" id="fireSub"></span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Methane plumes found</span>
-          <span class="stat-value" id="ch4Count">–</span>
-          <span class="stat-sub" id="ch4Sub"></span>
-        </div>
-      </section>
+      <!-- ================= AIR & FIRE ================= -->
+      <div class="tab" id="tab-air" role="tabpanel" aria-labelledby="tabBtn-air">
+        <p class="updated" id="updated">Loading live data…</p>
 
-      <section class="block">
-        <div class="block-head">
-          <h2>Air Quality Index</h2>
-          <span class="hint">% of national standard</span>
-        </div>
-        <div class="seg" role="radiogroup" aria-label="Pollutant" id="pollutants"></div>
-        <ol class="scale" id="scale"></ol>
-        <label class="check small"><input type="checkbox" id="showModel" checked> Include model estimates (outside NSW)</label>
-      </section>
+        <section class="summary" aria-label="Right now">
+          <div class="stat stat-worst">
+            <span class="stat-label">Worst air now</span>
+            <span class="stat-value" id="worstName">–</span>
+            <span class="stat-sub" id="worstSub"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Fire hotspots, 72 h</span>
+            <span class="stat-value" id="fireCount">–</span>
+            <span class="stat-sub" id="fireSub"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Methane plumes found</span>
+            <span class="stat-value" id="ch4Count">–</span>
+            <span class="stat-sub" id="ch4Sub"></span>
+          </div>
+        </section>
 
-      <section class="block">
-        <div class="block-head">
-          <h2>Worst air right now</h2>
-          <span class="hint" id="rankHint">by overall AQI</span>
-        </div>
-        <ol class="rank" id="rank"></ol>
-      </section>
+        <section class="block">
+          <div class="block-head">
+            <h2>Air Quality Index</h2>
+            <span class="hint">% of national standard</span>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="Pollutant" id="pollutants"></div>
+          <ol class="scale" id="scale"></ol>
+          <label class="check small"><input type="checkbox" id="showModel" checked> Include model estimates (outside NSW)</label>
+        </section>
 
-      <section class="block">
-        <div class="block-head"><h2>Layers</h2></div>
-        <div class="layers">
-          <p class="layer-group">Live on the ground</p>
-          <label class="check"><input type="checkbox" data-layer="air" checked><span class="key key-air"></span> Air quality readings</label>
-          <label class="check"><input type="checkbox" data-layer="incidents" checked><span class="key key-incident"></span> NSW fire incidents</label>
-          <label class="check"><input type="checkbox" data-layer="hotspots" checked><span class="key key-hotspot"></span> Fire hotspots (satellite, 72 h)</label>
-          <label class="check"><input type="checkbox" data-layer="methane" checked><span class="key key-methane"></span> Methane plumes (satellite)</label>
-          <p class="layer-group">Satellite overlays · NASA</p>
-          <label class="check"><input type="checkbox" data-layer="sat-smoke"><span class="key key-ramp"></span> Smoke &amp; haze <span class="date" data-date="smoke"></span></label>
-          <label class="check"><input type="checkbox" data-layer="sat-fires"><span class="key key-hotspot"></span> Active fires today <span class="date" data-date="fires"></span></label>
-          <label class="check"><input type="checkbox" data-layer="sat-no2"><span class="key key-ramp"></span> Nitrogen dioxide (Sentinel-5P) <span class="date" data-date="no2"></span></label>
-          <label class="check"><input type="checkbox" data-layer="sat-methane"><span class="key key-ramp"></span> Methane, monthly average <span class="date" data-date="methane"></span></label>
-        </div>
-      </section>
+        <section class="block">
+          <div class="block-head">
+            <h2>Worst air right now</h2>
+            <span class="hint" id="rankHint">by overall AQI</span>
+          </div>
+          <ol class="rank" id="rank"></ol>
+        </section>
 
-      <section class="block sources">
-        <h2>Sources</h2>
-        <ul id="sources">
-          <li><b>NSW EPA</b> air quality monitoring network, hourly averages</li>
-          <li><b>Open-Meteo / Copernicus CAMS</b> modelled air quality for the rest of Australia</li>
-          <li><b>Carbon Mapper</b> methane plumes from aircraft and satellites</li>
-          <li><b>Digital Earth Australia</b> fire hotspots · <b>NSW RFS</b> major incidents</li>
-          <li><b>NASA GIBS</b> satellite overlays (MODIS, VIIRS, Sentinel-5P TROPOMI, AIRS)</li>
-        </ul>
-        <p class="fine">The AQI here compares each hourly reading with the national (NEPM) standard, so 100 means a reading at the limit. Some standards are set for longer averages, which makes hourly scores indicative. Model estimates cover a ~40 km grid and miss local sources. Data refreshes every hour.</p>
-      </section>
+        <section class="block">
+          <div class="block-head"><h2>Layers</h2></div>
+          <div class="layers">
+            <p class="layer-group">Live on the ground</p>
+            <label class="check"><input type="checkbox" data-layer="air" checked><span class="key key-air"></span> Air quality readings</label>
+            <label class="check"><input type="checkbox" data-layer="incidents" checked><span class="key key-incident"></span> NSW fire incidents</label>
+            <label class="check"><input type="checkbox" data-layer="hotspots" checked><span class="key key-hotspot"></span> Fire hotspots (satellite, 72 h)</label>
+            <label class="check"><input type="checkbox" data-layer="sat-fires"><span class="key key-hotspot"></span> Active fires today (NASA VIIRS) <span class="date" data-date="fires"></span></label>
+            <label class="check"><input type="checkbox" data-layer="methane" checked><span class="key key-methane"></span> Methane plumes (satellite)</label>
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="block-head">
+            <h2>Pollution across the map</h2>
+            <span class="hint" id="fieldTime"></span>
+          </div>
+          <div class="seg seg-wrap" role="radiogroup" aria-label="Pollution field" id="fields"></div>
+          <div class="ramp" id="fieldLegend" hidden>
+            <div class="ramp-bar" id="fieldRamp"></div>
+            <div class="ramp-labels"><span id="fieldMin"></span><span id="fieldLabel"></span><span id="fieldMax"></span></div>
+          </div>
+          <p class="fine">A smooth, gap-free estimate from the Copernicus atmosphere model on a 1.5° grid, refreshed every 3 hours. Good for seeing smoke and dust plumes move; too coarse for single suburbs.</p>
+        </section>
+
+        <section class="block sources">
+          <h2>Sources</h2>
+          <ul>
+            <li><b>NSW EPA</b> air quality monitoring network, hourly averages</li>
+            <li><b>Open-Meteo / Copernicus CAMS</b> modelled air quality and pollution fields</li>
+            <li><b>Carbon Mapper</b> methane plumes from aircraft and satellites</li>
+            <li><b>Digital Earth Australia</b> fire hotspots · <b>NSW RFS</b> major incidents</li>
+            <li><b>NASA</b> VIIRS active fires and Black Marble imagery (GIBS)</li>
+          </ul>
+          <p class="fine">The AQI compares each hourly reading with the national (NEPM) standard, so 100 means a reading at the limit. Some standards are set for longer averages, which makes hourly scores indicative. Model estimates cover a ~40 km grid and miss local sources.</p>
+        </section>
+      </div>
+
+      <!-- ================= ELECTRICITY GRID ================= -->
+      <div class="tab" id="tab-grid" role="tabpanel" aria-labelledby="tabBtn-grid" hidden>
+        <p class="updated" id="nemUpdated">Loading the National Electricity Market…</p>
+
+        <section class="summary" aria-label="National Electricity Market now">
+          <div class="stat stat-worst">
+            <span class="stat-label">CO₂ from the grid, right now</span>
+            <span class="stat-value"><span id="nemCo2">–</span> <small>t/h</small></span>
+            <span class="stat-sub" id="nemCo2Sub"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Emissions intensity</span>
+            <span class="stat-value"><span id="nemInt">–</span> <small>kg/MWh</small></span>
+            <span class="stat-sub" id="nemIntSub"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Renewables</span>
+            <span class="stat-value" id="nemRen">–</span>
+            <span class="stat-sub" id="nemRenSub"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Spot price</span>
+            <span class="stat-value" id="nemPrice">–</span>
+            <span class="stat-sub">demand-weighted, $/MWh</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Demand</span>
+            <span class="stat-value"><span id="nemDemand">–</span> <small>MW</small></span>
+            <span class="stat-sub" id="nemGenSub"></span>
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="block-head"><h2>Generation mix</h2><span class="hint" id="mixHint">NEM, MW</span></div>
+          <div class="mixbar" id="nemMix" aria-hidden="true"></div>
+          <ul class="mixlegend" id="nemMixLegend"></ul>
+        </section>
+
+        <section class="block">
+          <div class="block-head"><h2>Last 24 hours</h2><span class="hint" id="histHint"></span></div>
+          <div class="charts" id="nemCharts"></div>
+        </section>
+
+        <section class="block">
+          <div class="block-head"><h2>States</h2><span class="hint">tap to zoom</span></div>
+          <div class="regions" id="regions"></div>
+        </section>
+
+        <section class="block">
+          <div class="block-head"><h2>Interconnectors</h2><span class="hint">flow / limit</span></div>
+          <ul class="flows" id="flows"></ul>
+        </section>
+
+        <section class="block">
+          <div class="block-head"><h2>Biggest emitters now</h2><span class="hint">t CO₂/h</span></div>
+          <ol class="rank" id="emitters"></ol>
+        </section>
+
+        <section class="block">
+          <div class="block-head"><h2>Map layers</h2></div>
+          <div class="layers">
+            <label class="check"><input type="checkbox" data-layer="stations" checked><span class="key key-station"></span> Power stations, sized by live output</label>
+            <label class="check"><input type="checkbox" data-layer="flows" checked><span class="key key-flow"></span> Interconnector flows</label>
+            <label class="check"><input type="checkbox" id="gridShowFossilOnly"> Coal and gas only</label>
+          </div>
+        </section>
+
+        <section class="block sources">
+          <h2>How this is calculated</h2>
+          <p class="fine">Every 5 minutes, the output of each generating unit (AEMO SCADA) is multiplied by that unit's emission factor from AEMO's Carbon Dioxide Equivalent Intensity Index (CDEII). Intensity divides those emissions by all generation, including AEMO's rooftop solar estimate. The live figure uses gross output, so it runs a little above AEMO's official weekly CDEII, shown alongside. Prices, demand and flows come from AEMO dispatch. Western Australia and the NT are not part of the NEM.</p>
+          <ul>
+            <li><b>AEMO NEMWEB</b> dispatch, unit SCADA, rooftop PV, CDEII</li>
+            <li><b>Open Electricity</b> power station locations</li>
+          </ul>
+        </section>
+      </div>
     </div>
   </aside>
 
@@ -103,5 +198,6 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
 <script src="app.js"></script>
+<script src="grid.js"></script>
 </body>
 </html>

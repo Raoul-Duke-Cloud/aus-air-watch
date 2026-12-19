@@ -1,0 +1,2138 @@
+{
+ "ANGASTON POWER STATION|SA1": {
+  "capacity": 100,
+  "lat": -34.5039,
+  "lon": 139.0243,
+  "name": "Angaston"
+ },
+ "Adelaide Desalination Plant|SA1": {
+  "capacity": 15,
+  "lat": -35.0969,
+  "lon": 138.4841,
+  "name": "Adelaide Desalination"
+ },
+ "Appin Power Plant|NSW1": {
+  "capacity": 55,
+  "lat": -34.2109,
+  "lon": 150.7927,
+  "name": "Appin"
+ },
+ "Ararat Wind Farm|VIC1": {
+  "capacity": 242,
+  "lat": -37.2634,
+  "lon": 143.0821,
+  "name": "Ararat"
+ },
+ "Avonlie Solar Farm|NSW1": {
+  "capacity": 245,
+  "lat": -34.9191,
+  "lon": 146.6095,
+  "name": "Avonlie"
+ },
+ "BRAEMAR 2 POWER STATION|QLD1": {
+  "capacity": 504,
+  "lat": -27.1117,
+  "lon": 150.9076,
+  "name": "Braemar"
+ },
+ "Bairnsdale Power Station|VIC1": {
+  "capacity": 92,
+  "lat": -37.8422,
+  "lon": 147.5637,
+  "name": "Bairnsdale"
+ },
+ "Baking Board Solar Farm|QLD1": {
+  "capacity": 17,
+  "lat": -26.7212,
+  "lon": 150.5542,
+  "name": "Baking Board"
+ },
+ "Bald Hills Wind Farm|VIC1": {
+  "capacity": 107,
+  "lat": -38.7582,
+  "lon": 145.9561,
+  "name": "Bald Hills"
+ },
+ "Ballarat Battery Energy Storage System|VIC1": {
+  "capacity": 60,
+  "lat": -37.5675,
+  "lon": 143.8527,
+  "name": "Ballarat"
+ },
+ "Bango 973 Wind Farm|NSW1": {
+  "capacity": 329,
+  "lat": -34.7672,
+  "lon": 148.9215,
+  "name": "Bango"
+ },
+ "Bango 999 Wind Farm|NSW1": {
+  "capacity": 329,
+  "lat": -34.7672,
+  "lon": 148.9215,
+  "name": "Bango"
+ },
+ "Banimboola Power Station|VIC1": {
+  "capacity": 12,
+  "lat": -36.5345,
+  "lon": 147.4598,
+  "name": "Banimboola"
+ },
+ "Bannerton Solar Park|VIC1": {
+  "capacity": 100,
+  "lat": -34.6726,
+  "lon": 142.7504,
+  "name": "Bannerton"
+ },
+ "Barcaldine Power Station|QLD1": {
+  "capacity": 37,
+  "lat": -23.5522,
+  "lon": 145.3149,
+  "name": "Barcaldine"
+ },
+ "Barcaldine Solar Farm|QLD1": {
+  "capacity": 37,
+  "lat": -23.5522,
+  "lon": 145.3149,
+  "name": "Barcaldine"
+ },
+ "Barker Inlet Power Station|SA1": {
+  "capacity": 211,
+  "lat": -34.804,
+  "lon": 138.524,
+  "name": "Barker Inlet"
+ },
+ "Barron Gorge Power Station|QLD1": {
+  "capacity": 60,
+  "lat": -16.8508,
+  "lon": 145.647,
+  "name": "Barron Gorge"
+ },
+ "Bastyan Power Station|TAS1": {
+  "capacity": 80,
+  "lat": -41.7362,
+  "lon": 145.5316,
+  "name": "Bastyan"
+ },
+ "Bayswater Power Station|NSW1": {
+  "capacity": 2640,
+  "lat": -32.3935,
+  "lon": 150.954,
+  "name": "Bayswater"
+ },
+ "Bell Bay Three Power Station|TAS1": {
+  "capacity": 163,
+  "lat": -41.1393,
+  "lon": 146.9055,
+  "name": "Bell Bay Three"
+ },
+ "Berrybank 1 Wind Farm|VIC1": {
+  "capacity": 290,
+  "lat": -37.9807,
+  "lon": 143.4722,
+  "name": "Berrybank"
+ },
+ "Berrybank 2 Wind Farm|VIC1": {
+  "capacity": 290,
+  "lat": -37.9807,
+  "lon": 143.4722,
+  "name": "Berrybank"
+ },
+ "Beryl Solar Farm|NSW1": {
+  "capacity": 98,
+  "lat": -32.3475,
+  "lon": 149.4607,
+  "name": "Beryl"
+ },
+ "Blowering Power Station|NSW1": {
+  "capacity": 80,
+  "lat": -35.3974,
+  "lon": 148.2472,
+  "name": "Blowering"
+ },
+ "Boco Rock Wind Farm|NSW1": {
+  "capacity": 113,
+  "lat": -36.5745,
+  "lon": 149.1249,
+  "name": "Boco Rock"
+ },
+ "Bodangora Wind Farm|NSW1": {
+  "capacity": 113,
+  "lat": -32.4071,
+  "lon": 149.0413,
+  "name": "Bodangora"
+ },
+ "Bogong / Mackay Power Station|VIC1": {
+  "capacity": 106,
+  "lat": -36.8055,
+  "lon": 147.2278,
+  "name": "Bogong / Mackay"
+ },
+ "Bolivar Power Station|SA1": {
+  "capacity": 21,
+  "lat": -34.4955,
+  "lon": 138.3876,
+  "name": "Bolivar"
+ },
+ "Bouldercombe Battery Project|QLD1": {
+  "capacity": 100,
+  "lat": -23.5634,
+  "lon": 150.4597,
+  "name": "Bouldercombe Battery"
+ },
+ "Braemar Power Station|QLD1": {
+  "capacity": 504,
+  "lat": -27.1117,
+  "lon": 150.9076,
+  "name": "Braemar"
+ },
+ "Broadwater Power Station|NSW1": {
+  "capacity": 38,
+  "lat": -29.0165,
+  "lon": 153.4458,
+  "name": "Broadwater"
+ },
+ "Broken Hill Battery Energy Storage System|NSW1": {
+  "capacity": 27,
+  "lat": -31.9889,
+  "lon": 141.3915,
+  "name": "Broken Hill"
+ },
+ "Broken Hill Gas Turbines|NSW1": {
+  "capacity": 27,
+  "lat": -31.9889,
+  "lon": 141.3915,
+  "name": "Broken Hill"
+ },
+ "Broken Hill Solar Plant|NSW1": {
+  "capacity": 27,
+  "lat": -31.9889,
+  "lon": 141.3915,
+  "name": "Broken Hill"
+ },
+ "Brown Mountain Hydro Power Station|NSW1": {
+  "capacity": 5,
+  "lat": -36.595,
+  "lon": 149.474,
+  "name": "Brown Mountain"
+ },
+ "Browns Plains Landfill Gas PS|QLD1": {
+  "capacity": 2,
+  "lat": -27.6746,
+  "lon": 153.0685,
+  "name": "Browns Plains"
+ },
+ "Bulgana Green Power Hub|VIC1": {
+  "capacity": 244,
+  "lat": -37.0395,
+  "lon": 142.9828,
+  "name": "Bulgana Green Power Hub"
+ },
+ "Bungala One Solar Farm|SA1": {
+  "capacity": 135,
+  "lat": -32.4233,
+  "lon": 137.8418,
+  "name": "Bungala One"
+ },
+ "Bungala Two Solar Farm|SA1": {
+  "capacity": 135,
+  "lat": -32.407,
+  "lon": 137.8409,
+  "name": "Bungala Two"
+ },
+ "Burrendong Hydro Power Station|NSW1": {
+  "capacity": 19,
+  "lat": -32.6646,
+  "lon": 149.108,
+  "name": "Burrendong"
+ },
+ "Burrinjuck Hydro Power Station|NSW1": {
+  "capacity": 27,
+  "lat": -35.0035,
+  "lon": 148.5799,
+  "name": "Burrinjuck"
+ },
+ "Butlers Gorge Power Station|TAS1": {
+  "capacity": 15,
+  "lat": -42.2671,
+  "lon": 146.2621,
+  "name": "Butlers Gorge"
+ },
+ "CALLIDE C NETT OFF|QLD1": {
+  "capacity": 840,
+  "lat": -24.3472,
+  "lon": 150.6086,
+  "name": "Callide C"
+ },
+ "CANUNDA WIND FARM |SA1": {
+  "capacity": 46,
+  "lat": -37.6983,
+  "lon": 140.3836,
+  "name": "Canunda"
+ },
+ "CATHEDRAL ROCKS|SA1": {
+  "capacity": 66,
+  "lat": -34.8487,
+  "lon": 135.5926,
+  "name": "Cathedral Rocks"
+ },
+ "CLOVER POWER STATION|VIC1": {
+  "capacity": 29,
+  "lat": -36.7852,
+  "lon": 147.2195,
+  "name": "Clover"
+ },
+ "Callide Power Station|QLD1": {
+  "capacity": null,
+  "lat": -24.3332,
+  "lon": 150.6263,
+  "name": "Callide A"
+ },
+ "Capital Battery|NSW1": {
+  "capacity": 140,
+  "lat": -35.1235,
+  "lon": 149.5002,
+  "name": "Capital"
+ },
+ "Capital East Solar Farm|NSW1": {
+  "capacity": 1,
+  "lat": -35.1807,
+  "lon": 149.5465,
+  "name": "Capital East"
+ },
+ "Capital Wind Farm|NSW1": {
+  "capacity": 140,
+  "lat": -35.1235,
+  "lon": 149.5002,
+  "name": "Capital"
+ },
+ "Catagunya / Liapootah / Wayatinah Power Station|TAS1": {
+  "capacity": 197,
+  "lat": -42.3761,
+  "lon": 146.5098,
+  "name": "Catagunya / Liapootah / Wayatinah"
+ },
+ "Cattle Hill Wind Farm|TAS1": {
+  "capacity": 148,
+  "lat": -42.1548,
+  "lon": 146.6947,
+  "name": "Cattle Hill"
+ },
+ "Cethana Power Station|TAS1": {
+  "capacity": 85,
+  "lat": -41.4799,
+  "lon": 146.1345,
+  "name": "Cethana"
+ },
+ "Challicum Hills Wind Farm|VIC1": {
+  "capacity": 52,
+  "lat": -37.3955,
+  "lon": 143.1046,
+  "name": "Challicum Hills"
+ },
+ "Childers Solar Farm|QLD1": {
+  "capacity": 64,
+  "lat": -25.295,
+  "lon": 152.4037,
+  "name": "Childers"
+ },
+ "Chinchilla BESS|QLD1": {
+  "capacity": 268,
+  "lat": -26.9148,
+  "lon": 150.7473,
+  "name": "Chinchilla"
+ },
+ "Christies Beach WWTP|SA1": {
+  "capacity": 4,
+  "lat": -35.126,
+  "lon": 138.4714,
+  "name": "Christies Beach"
+ },
+ "Clare Solar Farm|QLD1": {
+  "capacity": 110,
+  "lat": -19.8398,
+  "lon": 147.2106,
+  "name": "Clare"
+ },
+ "Clayton Landfill Gas Power Station|VIC1": {
+  "capacity": 11,
+  "lat": -37.9506,
+  "lon": 145.1197,
+  "name": "Clayton"
+ },
+ "Clements Gap BESS|SA1": {
+  "capacity": 57,
+  "lat": -33.4898,
+  "lon": 138.1117,
+  "name": "Clements Gap"
+ },
+ "Clements Gap Wind Farm|SA1": {
+  "capacity": 57,
+  "lat": -33.4898,
+  "lon": 138.1117,
+  "name": "Clements Gap"
+ },
+ "Clermont Solar Farm|QLD1": {
+  "capacity": 92,
+  "lat": -22.8394,
+  "lon": 147.546,
+  "name": "Clermont"
+ },
+ "Cluny Power Station|TAS1": {
+  "capacity": 19,
+  "lat": -42.5062,
+  "lon": 146.6811,
+  "name": "Cluny"
+ },
+ "Codrington Wind Farm|VIC1": {
+  "capacity": 18,
+  "lat": -38.2829,
+  "lon": 141.955,
+  "name": "Codrington"
+ },
+ "Cohuna Solar Farm|VIC1": {
+  "capacity": 31,
+  "lat": -35.8803,
+  "lon": 144.2215,
+  "name": "Cohuna"
+ },
+ "Coleambally Solar Farm|NSW1": {
+  "capacity": 180,
+  "lat": -34.7595,
+  "lon": 145.9298,
+  "name": "Coleambally"
+ },
+ "Collector Wind Farm|NSW1": {
+  "capacity": 227,
+  "lat": -34.8239,
+  "lon": 149.3968,
+  "name": "Collector"
+ },
+ "Collinsville Solar PV Power Station|QLD1": {
+  "capacity": null,
+  "lat": -20.5433,
+  "lon": 147.8069,
+  "name": "Collinsville"
+ },
+ "Colongra Power Station|NSW1": {
+  "capacity": 724,
+  "lat": -33.2088,
+  "lon": 151.5435,
+  "name": "Colongra"
+ },
+ "Columboola Solar Farm|QLD1": {
+  "capacity": 50,
+  "lat": -26.6361,
+  "lon": 150.2822,
+  "name": "Columboola"
+ },
+ "Condamine Power Station A|QLD1": {
+  "capacity": 143,
+  "lat": -26.6667,
+  "lon": 150.2686,
+  "name": "Condamine A"
+ },
+ "Condong Power Station|NSW1": {
+  "capacity": 30,
+  "lat": -28.3148,
+  "lon": 153.4338,
+  "name": "Condong"
+ },
+ "Coonoer Bridge Wind Farm|VIC1": {
+  "capacity": 20,
+  "lat": -36.4727,
+  "lon": 143.322,
+  "name": "Coonoer Bridge"
+ },
+ "Coopers Gap Wind Farm|QLD1": {
+  "capacity": 452,
+  "lat": -26.717,
+  "lon": 151.4492,
+  "name": "Coopers Gap"
+ },
+ "Copeton Hydro Power Station|NSW1": {
+  "capacity": 22,
+  "lat": -29.9075,
+  "lon": 150.9302,
+  "name": "Copeton"
+ },
+ "Corowa Solar Farm|NSW1": {
+  "capacity": 36,
+  "lat": -35.9863,
+  "lon": 146.3615,
+  "name": "Corowa"
+ },
+ "Crookwell 2 Wind Farm|NSW1": {
+  "capacity": 5,
+  "lat": -34.5165,
+  "lon": 149.5425,
+  "name": "Crookwell"
+ },
+ "Crookwell 3 Wind Farm|NSW1": {
+  "capacity": 5,
+  "lat": -34.5165,
+  "lon": 149.5425,
+  "name": "Crookwell"
+ },
+ "Crowlands Wind Farm|VIC1": {
+  "capacity": 79,
+  "lat": -36.9761,
+  "lon": 143.098,
+  "name": "Crowlands"
+ },
+ "Crudine Ridge Wind Farm|NSW1": {
+  "capacity": 141,
+  "lat": -32.8647,
+  "lon": 149.813,
+  "name": "Crudine Ridge"
+ },
+ "Cullerin Range Wind Farm|NSW1": {
+  "capacity": 30,
+  "lat": -34.751,
+  "lon": 149.381,
+  "name": "Cullerin Range"
+ },
+ "DARTMOUTH POWER STATION|VIC1": {
+  "capacity": 150,
+  "lat": -36.5553,
+  "lon": 147.5199,
+  "name": "Dartmouth"
+ },
+ "Dalrymple North BESS|SA1": {
+  "capacity": 60,
+  "lat": -34.8884,
+  "lon": 137.7581,
+  "name": "Dalrymple North"
+ },
+ "Darling Downs Power Station|QLD1": {
+  "capacity": 121,
+  "lat": -27.1169,
+  "lon": 150.8954,
+  "name": "Darling Downs"
+ },
+ "Darling Downs Solar Farm|QLD1": {
+  "capacity": 121,
+  "lat": -27.1169,
+  "lon": 150.8954,
+  "name": "Darling Downs"
+ },
+ "Darlington Point Energy Storage System|NSW1": {
+  "capacity": 324,
+  "lat": -34.6448,
+  "lon": 146.0358,
+  "name": "Darlington Point"
+ },
+ "Darlington Point Solar Farm|NSW1": {
+  "capacity": 324,
+  "lat": -34.6448,
+  "lon": 146.0358,
+  "name": "Darlington Point"
+ },
+ "Daydream Solar Farm|QLD1": {
+  "capacity": 79,
+  "lat": -20.5128,
+  "lon": 147.692,
+  "name": "Daydream"
+ },
+ "Devils Gate Power Station|TAS1": {
+  "capacity": 60,
+  "lat": -41.3499,
+  "lon": 146.2627,
+  "name": "Devils Gate"
+ },
+ "Diapur Wind Farm|VIC1": {
+  "capacity": 8,
+  "lat": -36.34,
+  "lon": 141.4474,
+  "name": "Diapur 2"
+ },
+ "Dry Creek Gas Turbine Station|SA1": {
+  "capacity": 156,
+  "lat": -34.8473,
+  "lon": 138.5823,
+  "name": "Dry Creek"
+ },
+ "Dulacca Wind Farm|QLD1": {
+  "capacity": 180,
+  "lat": -26.6375,
+  "lon": 149.8702,
+  "name": "Dulacca"
+ },
+ "Dundonnell Wind Farm|VIC1": {
+  "capacity": 335,
+  "lat": -37.8639,
+  "lon": 142.9435,
+  "name": "Dundonnell"
+ },
+ "EILDON POWER STATION|VIC1": {
+  "capacity": 120,
+  "lat": -37.2213,
+  "lon": 145.921,
+  "name": "Eildon"
+ },
+ "ERARING POWER STATION|NSW1": {
+  "capacity": 2880,
+  "lat": -33.0615,
+  "lon": 151.5246,
+  "name": "Eraring"
+ },
+ "Eastern Creek 2 Gas Utilisation Facility|NSW1": {
+  "capacity": 5,
+  "lat": -33.8155,
+  "lon": 150.8543,
+  "name": "Eastern Creek"
+ },
+ "Eastern Creek LFG PS Units 1-4|NSW1": {
+  "capacity": 5,
+  "lat": -33.8155,
+  "lon": 150.8543,
+  "name": "Eastern Creek"
+ },
+ "Edenvale Solar Park|QLD1": {
+  "capacity": 180,
+  "lat": -26.9475,
+  "lon": 150.5785,
+  "name": "Edenvale"
+ },
+ "Eildon Power Station|VIC1": {
+  "capacity": 120,
+  "lat": -37.2213,
+  "lon": 145.921,
+  "name": "Eildon"
+ },
+ "Emerald Solar Park|QLD1": {
+  "capacity": 88,
+  "lat": -23.5088,
+  "lon": 148.128,
+  "name": "Emerald"
+ },
+ "Eraring Battery Energy Storage System 2|NSW1": {
+  "capacity": 2880,
+  "lat": -33.0615,
+  "lon": 151.5246,
+  "name": "Eraring"
+ },
+ "Eraring Battery Energy Storage System|NSW1": {
+  "capacity": 2880,
+  "lat": -33.0615,
+  "lon": 151.5246,
+  "name": "Eraring"
+ },
+ "Fisher Power Station|TAS1": {
+  "capacity": 43,
+  "lat": -41.6727,
+  "lon": 146.2687,
+  "name": "Fisher"
+ },
+ "Flyers Creek Wind Farm|NSW1": {
+  "capacity": 4,
+  "lat": -33.5215,
+  "lon": 149.0452,
+  "name": "Flyers Creek Wind Farm"
+ },
+ "GLADSTONE POWER STATION|QLD1": {
+  "capacity": 1680,
+  "lat": -23.8487,
+  "lon": 151.2208,
+  "name": "Gladstone"
+ },
+ "GLENROWAN SOLAR FARM|VIC1": {
+  "capacity": 126,
+  "lat": -36.4752,
+  "lon": 146.1799,
+  "name": "Glenrowan"
+ },
+ "Gangarri Solar Farm|QLD1": {
+  "capacity": 119,
+  "lat": -26.2548,
+  "lon": 149.9867,
+  "name": "Gangarri"
+ },
+ "Gannawarra Energy Storage System|VIC1": {
+  "capacity": 60,
+  "lat": -35.7351,
+  "lon": 143.7795,
+  "name": "Gannawarra"
+ },
+ "Gannawarra Solar Farm|VIC1": {
+  "capacity": 60,
+  "lat": -35.7351,
+  "lon": 143.7795,
+  "name": "Gannawarra"
+ },
+ "German Creek Power Station|QLD1": {
+  "capacity": 45,
+  "lat": -22.9285,
+  "lon": 148.5491,
+  "name": "German Creek"
+ },
+ "Glenbawn Hydro Power Station|NSW1": {
+  "capacity": 6,
+  "lat": -32.1079,
+  "lon": 150.9995,
+  "name": "Glenbawn"
+ },
+ "Glenmaggie Hydro Power Station|VIC1": {
+  "capacity": 4,
+  "lat": -37.9048,
+  "lon": 146.8004,
+  "name": "Glenmaggie"
+ },
+ "Glennies Creek Power Station|NSW1": {
+  "capacity": 12,
+  "lat": -32.4643,
+  "lon": 151.1304,
+  "name": "Glennies Creek"
+ },
+ "Glenrowan West Solar Farm|VIC1": {
+  "capacity": 132,
+  "lat": -36.4881,
+  "lon": 146.1469,
+  "name": "Glenrowan West"
+ },
+ "Gordon Power Station|TAS1": {
+  "capacity": 457,
+  "lat": -42.7402,
+  "lon": 145.9834,
+  "name": "Gordon"
+ },
+ "Goyder South Wind Farm 1A|SA1": {
+  "capacity": 412,
+  "lat": -33.6822,
+  "lon": 138.9362,
+  "name": "Goyder South"
+ },
+ "Goyder South Wind Farm 1B|SA1": {
+  "capacity": 412,
+  "lat": -33.6822,
+  "lon": 138.9362,
+  "name": "Goyder South"
+ },
+ "Grange Avenue Landfill Gas Power Station|NSW1": {
+  "capacity": 2,
+  "lat": -33.713,
+  "lon": 150.8332,
+  "name": "Grange Avenue"
+ },
+ "Granville Harbour Wind Farm|TAS1": {
+  "capacity": 111,
+  "lat": -41.802,
+  "lon": 145.056,
+  "name": "Granville Harbour"
+ },
+ "Griffith Solar Farm|NSW1": {
+  "capacity": 27,
+  "lat": -34.3174,
+  "lon": 146.1207,
+  "name": "Griffith"
+ },
+ "Gullen Range Wind Farm|NSW1": {
+  "capacity": 175,
+  "lat": -34.6245,
+  "lon": 149.4585,
+  "name": "Gullen Range"
+ },
+ "Gunnedah Solar Farm|NSW1": {
+  "capacity": 144,
+  "lat": -30.9655,
+  "lon": 150.3679,
+  "name": "Gunnedah"
+ },
+ "Gunning Wind Farm|NSW1": {
+  "capacity": 47,
+  "lat": -34.6764,
+  "lon": 149.6644,
+  "name": "Gunning"
+ },
+ "Guthega Power Station|NSW1": {
+  "capacity": 60,
+  "lat": -36.3498,
+  "lon": 148.414,
+  "name": "Guthega"
+ },
+ "HALLAM ROAD RENEWABLE ENERGY FACILITY|VIC1": {
+  "capacity": 9,
+  "lat": -38.0522,
+  "lon": 145.2678,
+  "name": "Hallam Road"
+ },
+ "Hallett 1 Wind Farm|SA1": {
+  "capacity": 217,
+  "lat": -33.3493,
+  "lon": 138.7526,
+  "name": "Hallett"
+ },
+ "Hallett 2 Wind Farm|SA1": {
+  "capacity": 217,
+  "lat": -33.3493,
+  "lon": 138.7526,
+  "name": "Hallett"
+ },
+ "Hallett Power Station|SA1": {
+  "capacity": 217,
+  "lat": -33.3493,
+  "lon": 138.7526,
+  "name": "Hallett"
+ },
+ "Hamilton Solar Farm|QLD1": {
+  "capacity": 57,
+  "lat": -20.4686,
+  "lon": 147.7995,
+  "name": "Hamilton"
+ },
+ "Happy Valley WTP|SA1": {
+  "capacity": 17,
+  "lat": -35.0631,
+  "lon": 138.5648,
+  "name": "Happy Valley"
+ },
+ "Haughton Solar Farm Stage 1, Units 1-81|QLD1": {
+  "capacity": 132,
+  "lat": -19.7322,
+  "lon": 147.0761,
+  "name": "Haughton"
+ },
+ "Hayman Solar Farm|QLD1": {
+  "capacity": 57,
+  "lat": -20.5362,
+  "lon": 147.8461,
+  "name": "Hayman"
+ },
+ "Hazelwood Battery Energy Storage System|VIC1": {
+  "capacity": null,
+  "lat": -38.2706,
+  "lon": 146.3898,
+  "name": "Hazelwood"
+ },
+ "Hillston Sun Farm|NSW1": {
+  "capacity": 110,
+  "lat": -33.533,
+  "lon": 145.5223,
+  "name": "Hillston Sun"
+ },
+ "Hornsdale Power Reserve|SA1": {
+  "capacity": 300,
+  "lat": -33.0855,
+  "lon": 138.5219,
+  "name": "Hornsdale Power Reserve"
+ },
+ "Hornsdale Wind Farm 2|SA1": {
+  "capacity": 102,
+  "lat": -33.0598,
+  "lon": 138.5377,
+  "name": "Hornsdale"
+ },
+ "Hornsdale Wind Farm 3|SA1": {
+  "capacity": 102,
+  "lat": -33.0598,
+  "lon": 138.5377,
+  "name": "Hornsdale"
+ },
+ "Hornsdale Wind Farm|SA1": {
+  "capacity": 102,
+  "lat": -33.0598,
+  "lon": 138.5377,
+  "name": "Hornsdale"
+ },
+ "Hughenden Solar Farm|QLD1": {
+  "capacity": 10,
+  "lat": -20.8548,
+  "lon": 144.186,
+  "name": "Hughenden"
+ },
+ "Hume (NSW) Hydro Power Station|NSW1": {
+  "capacity": 29,
+  "lat": -36.1064,
+  "lon": 147.0323,
+  "name": "Hume"
+ },
+ "Hume (Vic) Hydro Power Station|VIC1": {
+  "capacity": 29,
+  "lat": -36.1069,
+  "lon": 147.0326,
+  "name": "Hume"
+ },
+ "Hunter Economic Zone|NSW1": {
+  "capacity": 28,
+  "lat": -32.8355,
+  "lon": 151.451,
+  "name": "Hunter Economic Zone"
+ },
+ "Hunter Power Station|NSW1": {
+  "capacity": 50,
+  "lat": -32.39,
+  "lon": 150.966,
+  "name": "Hunter Valley"
+ },
+ "ISIS Central Sugar Mill Co-generation Plant|QLD1": {
+  "capacity": 25,
+  "lat": -25.1976,
+  "lon": 152.2069,
+  "name": "Isis Central Sugar Mill"
+ },
+ "Jacks Gully Landfill Gas Power Station|NSW1": {
+  "capacity": 2,
+  "lat": -34.073,
+  "lon": 150.7437,
+  "name": "Jacks Gully"
+ },
+ "Jeeralang \"A\" Power Station|VIC1": {
+  "capacity": 204,
+  "lat": -38.2751,
+  "lon": 146.427,
+  "name": "Jeeralang A"
+ },
+ "Jeeralang \"B\" Power Station|VIC1": {
+  "capacity": 228,
+  "lat": -38.2738,
+  "lon": 146.4248,
+  "name": "Jeeralang B"
+ },
+ "Jemalong Solar Project|NSW1": {
+  "capacity": 55,
+  "lat": -33.3888,
+  "lon": 147.6694,
+  "name": "Jemalong"
+ },
+ "Jindabyne Small Hydro Power Station|NSW1": {
+  "capacity": 1,
+  "lat": -36.4349,
+  "lon": 148.6306,
+  "name": "Jindabyne"
+ },
+ "John Butters Power Station|TAS1": {
+  "capacity": 144,
+  "lat": -42.1559,
+  "lon": 145.5365,
+  "name": "John Butters"
+ },
+ "Jounama Small Hydro Power Station|NSW1": {
+  "capacity": 14,
+  "lat": -35.5613,
+  "lon": 148.3064,
+  "name": "Jounama"
+ },
+ "Junee Solar Farm|NSW1": {
+  "capacity": 30,
+  "lat": -34.8112,
+  "lon": 147.5721,
+  "name": "Junee"
+ },
+ "KAREEYA POWER STATION|QLD1": {
+  "capacity": 91,
+  "lat": -17.7665,
+  "lon": 145.5769,
+  "name": "Kareeya"
+ },
+ "Kaban Wind Farm|QLD1": {
+  "capacity": 156,
+  "lat": -17.5606,
+  "lon": 145.4131,
+  "name": "Kaban"
+ },
+ "Karadoc Solar Farm|VIC1": {
+  "capacity": 104,
+  "lat": -34.2279,
+  "lon": 142.2803,
+  "name": "Karadoc"
+ },
+ "Keepit Hydro Power Station|NSW1": {
+  "capacity": 6,
+  "lat": -30.8787,
+  "lon": 150.4919,
+  "name": "Keepit"
+ },
+ "Kennedy Energy Park|QLD1": {
+  "capacity": 62,
+  "lat": -20.8728,
+  "lon": 144.413,
+  "name": "Kennedy Energy Park"
+ },
+ "Kiamal Solar Farm|VIC1": {
+  "capacity": 239,
+  "lat": -35.0181,
+  "lon": 142.303,
+  "name": "Kiamal"
+ },
+ "Kiata Wind Farm|VIC1": {
+  "capacity": 31,
+  "lat": -36.3977,
+  "lon": 141.7468,
+  "name": "Kiata"
+ },
+ "Kidston Hydro Project|QLD1": {
+  "capacity": 50,
+  "lat": -18.88,
+  "lon": 144.151,
+  "name": "Kidston"
+ },
+ "Kidston Solar Project|QLD1": {
+  "capacity": 50,
+  "lat": -18.88,
+  "lon": 144.151,
+  "name": "Kidston"
+ },
+ "Kogan Creek Power Station|QLD1": {
+  "capacity": 744,
+  "lat": -26.9153,
+  "lon": 150.7489,
+  "name": "Kogan Creek"
+ },
+ "LGI Mugga Lane Renewable Hybrid|NSW1": {
+  "capacity": 12,
+  "lat": -35.3984,
+  "lon": 149.1491,
+  "name": "Mugga Lane"
+ },
+ "LONGFORD PLANT|VIC1": {
+  "capacity": 44,
+  "lat": -38.2232,
+  "lon": 147.1631,
+  "name": "Longford"
+ },
+ "LOY YANG A POWER STATION|VIC1": {
+  "capacity": 2210,
+  "lat": -38.2506,
+  "lon": 146.5764,
+  "name": "Loy Yang A"
+ },
+ "LOY YANG B POWER STATION|VIC1": {
+  "capacity": 1160,
+  "lat": -38.2536,
+  "lon": 146.5856,
+  "name": "Loy Yang B"
+ },
+ "Ladbroke Grove Power Station|SA1": {
+  "capacity": 80,
+  "lat": -37.4562,
+  "lon": 140.7827,
+  "name": "Ladbroke Grove"
+ },
+ "Lake Bonney BESS1|SA1": {
+  "capacity": 50,
+  "lat": -37.7388,
+  "lon": 140.3847,
+  "name": "Lake Bonney"
+ },
+ "Lake Bonney Stage 2 Windfarm|SA1": {
+  "capacity": 50,
+  "lat": -37.7388,
+  "lon": 140.3847,
+  "name": "Lake Bonney"
+ },
+ "Lake Bonney Stage 3 Wind Farm|SA1": {
+  "capacity": 50,
+  "lat": -37.7388,
+  "lon": 140.3847,
+  "name": "Lake Bonney"
+ },
+ "Lake Bonney Wind Farm Stage 1|SA1": {
+  "capacity": 50,
+  "lat": -37.7388,
+  "lon": 140.3847,
+  "name": "Lake Bonney"
+ },
+ "Lake Echo Power Station|TAS1": {
+  "capacity": 32,
+  "lat": -42.2533,
+  "lon": 146.6205,
+  "name": "Lake Echo"
+ },
+ "Laverton North Power Station|VIC1": {
+  "capacity": 312,
+  "lat": -37.8417,
+  "lon": 144.788,
+  "name": "Laverton North"
+ },
+ "Lemonthyme / Wilmot Power Station|TAS1": {
+  "capacity": 82,
+  "lat": -41.4831,
+  "lon": 146.1253,
+  "name": "Lemonthyme / Wilmot"
+ },
+ "Liddell Battery Energy Storage System|NSW1": {
+  "capacity": null,
+  "lat": -32.369,
+  "lon": 150.9801,
+  "name": "Liddell"
+ },
+ "Liddell Power Station|NSW1": {
+  "capacity": null,
+  "lat": -32.369,
+  "lon": 150.9801,
+  "name": "Liddell"
+ },
+ "Lilyvale Solar Farm|QLD1": {
+  "capacity": 118,
+  "lat": -23.0705,
+  "lon": 148.4139,
+  "name": "Lilyvale"
+ },
+ "Limondale Battery|NSW1": {
+  "capacity": 275,
+  "lat": -34.7755,
+  "lon": 143.508,
+  "name": "Limondale"
+ },
+ "Limondale Solar Farm 1|NSW1": {
+  "capacity": 275,
+  "lat": -34.7755,
+  "lon": 143.508,
+  "name": "Limondale"
+ },
+ "Limondale Solar Farm 2|NSW1": {
+  "capacity": 275,
+  "lat": -34.7755,
+  "lon": 143.508,
+  "name": "Limondale"
+ },
+ "Lincoln Gap Wind Farm|SA1": {
+  "capacity": 298,
+  "lat": -32.5463,
+  "lon": 137.5528,
+  "name": "Lincoln Gap"
+ },
+ "Longreach Solar Farm|QLD1": {
+  "capacity": 17,
+  "lat": -23.455,
+  "lon": 144.2279,
+  "name": "Longreach"
+ },
+ "Lonsdale Power Station|SA1": {
+  "capacity": 21,
+  "lat": -35.1097,
+  "lon": 138.491,
+  "name": "Lonsdale"
+ },
+ "Lucas Heights 2 Power Station|NSW1": {
+  "capacity": 5,
+  "lat": -34.0441,
+  "lon": 150.9725,
+  "name": "Lucas Heights 2"
+ },
+ "MOREE SOLAR FARM|NSW1": {
+  "capacity": 57,
+  "lat": -29.5726,
+  "lon": 149.8613,
+  "name": "Moree"
+ },
+ "MT PIPER POWER STATION|NSW1": {
+  "capacity": 1400,
+  "lat": -33.3607,
+  "lon": 150.0357,
+  "name": "Mt Piper"
+ },
+ "Macarthur Wind Farm|VIC1": {
+  "capacity": 420,
+  "lat": -38.0435,
+  "lon": 142.1791,
+  "name": "Macarthur"
+ },
+ "Mackintosh Power Station|TAS1": {
+  "capacity": 80,
+  "lat": -41.7014,
+  "lon": 145.6466,
+  "name": "Mackintosh"
+ },
+ "Manildra Solar Farm|NSW1": {
+  "capacity": 25,
+  "lat": -33.1728,
+  "lon": 148.7182,
+  "name": "Manildra"
+ },
+ "Mannum 2 Solar Farm|SA1": {
+  "capacity": 6,
+  "lat": -34.9202,
+  "lon": 139.3144,
+  "name": "Mannum"
+ },
+ "Mannum Battery Energy Storage System|SA1": {
+  "capacity": 6,
+  "lat": -34.9202,
+  "lon": 139.3144,
+  "name": "Mannum"
+ },
+ "Maroona Wind Farm|VIC1": {
+  "capacity": 6,
+  "lat": -37.4188,
+  "lon": 142.8243,
+  "name": "Maroona"
+ },
+ "Maryrorough Solar Farm|QLD1": {
+  "capacity": 33,
+  "lat": -27.709,
+  "lon": 151.5469,
+  "name": "Maryrorough"
+ },
+ "Meadowbank Power Station|TAS1": {
+  "capacity": 64,
+  "lat": -42.6108,
+  "lon": 146.8464,
+  "name": "Meadowbank"
+ },
+ "Middlemount Solar Farm|QLD1": {
+  "capacity": 30,
+  "lat": -22.8222,
+  "lon": 148.7201,
+  "name": "Middlemount"
+ },
+ "Millmerran Power Plant|QLD1": {
+  "capacity": 852,
+  "lat": -27.9617,
+  "lon": 151.2809,
+  "name": "Millmerran"
+ },
+ "Mintaro Gas Turbine Station|SA1": {
+  "capacity": 115,
+  "lat": -33.9031,
+  "lon": 138.7388,
+  "name": "Mintaro"
+ },
+ "Molong Solar Farm|NSW1": {
+  "capacity": 36,
+  "lat": -33.0826,
+  "lon": 148.9001,
+  "name": "Molong"
+ },
+ "Moorabool Wind Farm|VIC1": {
+  "capacity": 150,
+  "lat": -37.7394,
+  "lon": 144.172,
+  "name": "Moorabool"
+ },
+ "Moranbah Generation Project|QLD1": {
+  "capacity": 13,
+  "lat": -21.9625,
+  "lon": 148.006,
+  "name": "Moranbah"
+ },
+ "Mornington BESS|VIC1": {
+  "capacity": null,
+  "lat": -38.3921,
+  "lon": 144.8548,
+  "name": "Mornington Disposal"
+ },
+ "Mortlake Battery Energy Storage System|VIC1": {
+  "capacity": 566,
+  "lat": -38.0626,
+  "lon": 142.6663,
+  "name": "Mortlake"
+ },
+ "Mortlake Power Station|VIC1": {
+  "capacity": 566,
+  "lat": -38.0626,
+  "lon": 142.6663,
+  "name": "Mortlake"
+ },
+ "Mortlake South Wind Farm|VIC1": {
+  "capacity": 153,
+  "lat": -38.148,
+  "lon": 142.8822,
+  "name": "Mortlake South"
+ },
+ "Mortons Lane Wind Farm|VIC1": {
+  "capacity": 20,
+  "lat": -37.8332,
+  "lon": 142.4653,
+  "name": "Mortons Lane"
+ },
+ "Mount Emerald Wind Farm|QLD1": {
+  "capacity": 88,
+  "lat": -23.5088,
+  "lon": 148.128,
+  "name": "Emerald"
+ },
+ "Moura Solar Farm|QLD1": {
+  "capacity": 99,
+  "lat": -24.5096,
+  "lon": 150.0766,
+  "name": "Moura"
+ },
+ "Mt Gellibrand Wind Farm|VIC1": {
+  "capacity": 138,
+  "lat": -38.2577,
+  "lon": 143.7987,
+  "name": "Mt Gellibrand"
+ },
+ "Mt Mercer Wind Farm|VIC1": {
+  "capacity": 131,
+  "lat": -37.8476,
+  "lon": 143.8702,
+  "name": "Mt Mercer"
+ },
+ "Mt Millar Wind Farm|SA1": {
+  "capacity": 70,
+  "lat": -33.6193,
+  "lon": 136.7176,
+  "name": "Mt Millar"
+ },
+ "Mt Stuart Power Station|QLD1": {
+  "capacity": 419,
+  "lat": -19.3372,
+  "lon": 146.8512,
+  "name": "Mt Stuart"
+ },
+ "Mugga Lane Solar Park|NSW1": {
+  "capacity": 12,
+  "lat": -35.3984,
+  "lon": 149.1491,
+  "name": "Mugga Lane"
+ },
+ "Murra Warra Wind Farm Stage 2|VIC1": {
+  "capacity": 231,
+  "lat": -36.4388,
+  "lon": 142.246,
+  "name": "Murra Warra"
+ },
+ "Murra Warra Wind Farm|VIC1": {
+  "capacity": 231,
+  "lat": -36.4388,
+  "lon": 142.246,
+  "name": "Murra Warra"
+ },
+ "Murray Bridge-Onkaparinga Pipeline Pumping Station No 2|SA1": {
+  "capacity": 2,
+  "lat": -35.0941,
+  "lon": 139.2115,
+  "name": "Murray Bridge-Onkaparinga"
+ },
+ "Murray Power Station|VIC1": {
+  "capacity": 1500,
+  "lat": -36.246,
+  "lon": 148.1886,
+  "name": "Murray"
+ },
+ "Musselroe Wind Farm|TAS1": {
+  "capacity": 168,
+  "lat": -40.7771,
+  "lon": 148.0063,
+  "name": "Musselroe"
+ },
+ "NEVERTIRE SOLAR FARM|NSW1": {
+  "capacity": 132,
+  "lat": -31.831,
+  "lon": 147.7052,
+  "name": "Nevertire"
+ },
+ "NEWPORT POWER STATION|VIC1": {
+  "capacity": 500,
+  "lat": -37.8414,
+  "lon": 144.8955,
+  "name": "Newport"
+ },
+ "Narromine Solar Farm|NSW1": {
+  "capacity": 10,
+  "lat": -32.2183,
+  "lon": 148.2545,
+  "name": "Narromine"
+ },
+ "New England BESS|NSW1": {
+  "capacity": 400,
+  "lat": -30.6273,
+  "lon": 151.5564,
+  "name": "New England"
+ },
+ "New England Solar Farm|NSW1": {
+  "capacity": 400,
+  "lat": -30.6273,
+  "lon": 151.5564,
+  "name": "New England"
+ },
+ "North Brown Hill Wind Farm|SA1": {
+  "capacity": 132,
+  "lat": -33.2281,
+  "lon": 138.7169,
+  "name": "North Brown Hill"
+ },
+ "Numurkah Solar Farm|VIC1": {
+  "capacity": 74,
+  "lat": -36.1593,
+  "lon": 145.4739,
+  "name": "Numurkah"
+ },
+ "Nyngan Solar Plant|NSW1": {
+  "capacity": 102,
+  "lat": -31.5632,
+  "lon": 147.0742,
+  "name": "Nyngan"
+ },
+ "OAKEY POWER STATION|QLD1": {
+  "capacity": 282,
+  "lat": -27.4182,
+  "lon": 151.6789,
+  "name": "Oakey"
+ },
+ "OSBORNE POWER STATION|SA1": {
+  "capacity": 180,
+  "lat": -34.7977,
+  "lon": 138.5081,
+  "name": "Osborne"
+ },
+ "Oakey 1 Solar Farm|QLD1": {
+  "capacity": 282,
+  "lat": -27.4182,
+  "lon": 151.6789,
+  "name": "Oakey"
+ },
+ "Oakey 2 Solar Farm|QLD1": {
+  "capacity": 282,
+  "lat": -27.4182,
+  "lon": 151.6789,
+  "name": "Oakey"
+ },
+ "Oaklands Hill Wind Farm|VIC1": {
+  "capacity": 67,
+  "lat": -37.6795,
+  "lon": 142.553,
+  "name": "Oaklands Hill"
+ },
+ "Oaky Creek 2|QLD1": {
+  "capacity": 20,
+  "lat": -23.0487,
+  "lon": 148.4845,
+  "name": "Oaky Creek"
+ },
+ "Oaky Creek Power Station|QLD1": {
+  "capacity": 20,
+  "lat": -23.0487,
+  "lon": 148.4845,
+  "name": "Oaky Creek"
+ },
+ "Paloona Power Station|TAS1": {
+  "capacity": 33,
+  "lat": -41.2827,
+  "lon": 146.2486,
+  "name": "Paloona"
+ },
+ "Parkes Solar Farm|NSW1": {
+  "capacity": 55,
+  "lat": -33.1131,
+  "lon": 148.0764,
+  "name": "Parkes"
+ },
+ "Pelican Point Power Station|SA1": {
+  "capacity": 478,
+  "lat": -34.7644,
+  "lon": 138.5054,
+  "name": "Pelican Point"
+ },
+ "Phillip Island BESS|VIC1": {
+  "capacity": 14,
+  "lat": -38.4833,
+  "lon": 145.2249,
+  "name": "Phillip Island BESS"
+ },
+ "Pindari Hydro Power Station|NSW1": {
+  "capacity": 6,
+  "lat": -29.388,
+  "lon": 151.2448,
+  "name": "Pindari"
+ },
+ "Pioneer Sugar Mill|QLD1": {
+  "capacity": 68,
+  "lat": -19.5575,
+  "lon": 147.3308,
+  "name": "Pioneer Sugar Mill"
+ },
+ "Poatina Power Station|TAS1": {
+  "capacity": 125,
+  "lat": -41.8051,
+  "lon": 146.9244,
+  "name": "Poatina"
+ },
+ "Port Augusta Renewable Energy Park|SA1": {
+  "capacity": 309,
+  "lat": -32.5956,
+  "lon": 137.8856,
+  "name": "Port Augusta Energy Park"
+ },
+ "Port Lincoln Gas Turbine|SA1": {
+  "capacity": 73,
+  "lat": -34.7006,
+  "lon": 135.8045,
+  "name": "Port Lincoln"
+ },
+ "Portland Wind Farm|VIC1": {
+  "capacity": 148,
+  "lat": -38.3614,
+  "lon": 141.3846,
+  "name": "Portland"
+ },
+ "Quarantine Power Station|SA1": {
+  "capacity": 229,
+  "lat": -34.7791,
+  "lon": 138.5225,
+  "name": "Quarantine"
+ },
+ "Queanbeyan BESS|NSW1": {
+  "capacity": 130,
+  "lat": -35.3394,
+  "lon": 149.2161,
+  "name": "Queanbeyan Battery"
+ },
+ "Racecourse Mill Power Station|QLD1": {
+  "capacity": 48,
+  "lat": -21.1638,
+  "lon": 149.1357,
+  "name": "Racecourse Mill"
+ },
+ "Reece Power Station|TAS1": {
+  "capacity": 232,
+  "lat": -41.7231,
+  "lon": 145.1365,
+  "name": "Reece"
+ },
+ "Repulse Power Station|TAS1": {
+  "capacity": 28,
+  "lat": -42.508,
+  "lon": 146.6472,
+  "name": "Repulse"
+ },
+ "Riverina BESS 1|NSW1": {
+  "capacity": 290,
+  "lat": -34.6467,
+  "lon": 146.035,
+  "name": "Riverina Battery"
+ },
+ "Riverina Energy Storage System 2|NSW1": {
+  "capacity": 290,
+  "lat": -34.6467,
+  "lon": 146.035,
+  "name": "Riverina Battery"
+ },
+ "Rocky Point Cogeneration Plant|QLD1": {
+  "capacity": 30,
+  "lat": -27.7336,
+  "lon": 153.3265,
+  "name": "Rocky Point Cogen"
+ },
+ "Roma Gas Turbine Station|QLD1": {
+  "capacity": 80,
+  "lat": -26.5768,
+  "lon": 148.8395,
+  "name": "Roma"
+ },
+ "Ross River Solar Farm|QLD1": {
+  "capacity": 128,
+  "lat": -19.4253,
+  "lon": 146.7157,
+  "name": "Ross River"
+ },
+ "Royalla Solar Farm|NSW1": {
+  "capacity": 20,
+  "lat": -35.4861,
+  "lon": 149.142,
+  "name": "Royalla"
+ },
+ "Rugby Run Solar Farm|QLD1": {
+  "capacity": 83,
+  "lat": -21.9405,
+  "lon": 147.8809,
+  "name": "Rugby Run"
+ },
+ "Rye Park Renewable Energy|NSW1": {
+  "capacity": 396,
+  "lat": -34.6332,
+  "lon": 148.9536,
+  "name": "Rye Park"
+ },
+ "SMITHFIELD ENERGY FACILITY|NSW1": {
+  "capacity": 39,
+  "lat": -33.85,
+  "lon": 150.9501,
+  "name": "Smithfield"
+ },
+ "SNUGGERY POWER STATION|SA1": {
+  "capacity": 88,
+  "lat": -37.665,
+  "lon": 140.4147,
+  "name": "Snuggery"
+ },
+ "STANWELL POWER STATION|QLD1": {
+  "capacity": 1460,
+  "lat": -23.5075,
+  "lon": 150.3179,
+  "name": "Stanwell"
+ },
+ "Salt Creek Wind Farm|VIC1": {
+  "capacity": 54,
+  "lat": -37.9187,
+  "lon": 142.796,
+  "name": "Salt Creek"
+ },
+ "Sapphire Wind Farm|NSW1": {
+  "capacity": 270,
+  "lat": -29.7103,
+  "lon": 151.4456,
+  "name": "Sapphire"
+ },
+ "Sebastopol Solar Farm|NSW1": {
+  "capacity": 110,
+  "lat": -34.6033,
+  "lon": 147.5548,
+  "name": "Sebastopol"
+ },
+ "Shoalhaven Starches Cogeneration Plant|NSW1": {
+  "capacity": 60,
+  "lat": -34.8549,
+  "lon": 150.6164,
+  "name": "Shoalhaven Starches"
+ },
+ "Silverton Wind Farm|NSW1": {
+  "capacity": 198,
+  "lat": -31.8609,
+  "lon": 141.2963,
+  "name": "Silverton"
+ },
+ "Smithfield Battery Energy Storage System|NSW1": {
+  "capacity": 39,
+  "lat": -33.85,
+  "lon": 150.9501,
+  "name": "Smithfield"
+ },
+ "Snapper Point Power Station|SA1": {
+  "capacity": 154,
+  "lat": -34.7645,
+  "lon": 138.5082,
+  "name": "Snapper Point"
+ },
+ "Snowtown South Wind Farm|SA1": {
+  "capacity": 126,
+  "lat": -33.8626,
+  "lon": 138.1304,
+  "name": "Snowtown South"
+ },
+ "Snowtown Wind Farm Stage 2 North|SA1": {
+  "capacity": 144,
+  "lat": -33.7565,
+  "lon": 138.143,
+  "name": "Snowtown North"
+ },
+ "Snowtown Wind Farm Units 1 And 47|SA1": {
+  "capacity": 99,
+  "lat": -33.6916,
+  "lon": 138.166,
+  "name": "Snowtown"
+ },
+ "Somerton Power Station|VIC1": {
+  "capacity": 170,
+  "lat": -37.6309,
+  "lon": 144.9531,
+  "name": "Somerton"
+ },
+ "South Keswick Solar Farm|NSW1": {
+  "capacity": 15,
+  "lat": -32.2729,
+  "lon": 148.6498,
+  "name": "South Keswick"
+ },
+ "St George Leagues Plant|NSW1": {
+  "capacity": 1,
+  "lat": -33.9748,
+  "lon": 151.1294,
+  "name": "St George Leagues Club"
+ },
+ "Stanwell Battery Energy Storage System|QLD1": {
+  "capacity": 1460,
+  "lat": -23.5075,
+  "lon": 150.3179,
+  "name": "Stanwell"
+ },
+ "Starfish Hill Wind Farm|SA1": {
+  "capacity": 35,
+  "lat": -35.579,
+  "lon": 138.1397,
+  "name": "Starfish Hill"
+ },
+ "Stockyard Hill Wind Farm|VIC1": {
+  "capacity": 457,
+  "lat": -37.5357,
+  "lon": 143.2525,
+  "name": "Stockyard Hill"
+ },
+ "Sun Metals Solar Farm|QLD1": {
+  "capacity": 117,
+  "lat": -19.4373,
+  "lon": 146.696,
+  "name": "Sun Metals"
+ },
+ "Sunraysia Solar Farm|NSW1": {
+  "capacity": 228,
+  "lat": -34.8215,
+  "lon": 143.5092,
+  "name": "Sunraysia"
+ },
+ "Suntop Solar Farm|NSW1": {
+  "capacity": 150,
+  "lat": -32.5742,
+  "lon": 148.8605,
+  "name": "Suntop"
+ },
+ "Susan River Solar Farm|QLD1": {
+  "capacity": 85,
+  "lat": -25.4203,
+  "lon": 152.742,
+  "name": "Susan River"
+ },
+ "Swanbank B Power Station & Swanbank E Gas Turbine|QLD1": {
+  "capacity": null,
+  "lat": -27.6553,
+  "lon": 152.8186,
+  "name": "Swanbank B"
+ },
+ "Swanbank BESS|QLD1": {
+  "capacity": null,
+  "lat": -27.6553,
+  "lon": 152.8186,
+  "name": "Swanbank B"
+ },
+ "TARONG POWER STATION|QLD1": {
+  "capacity": 1400,
+  "lat": -26.7744,
+  "lon": 151.9178,
+  "name": "Tarong"
+ },
+ "TOORA WIND FARM|VIC1": {
+  "capacity": 21,
+  "lat": -38.6535,
+  "lon": 146.3398,
+  "name": "Toora"
+ },
+ "TORRENS ISLAND POWER STATION|SA1": {
+  "capacity": 1280,
+  "lat": -34.8046,
+  "lon": 138.5222,
+  "name": "Torrens Island"
+ },
+ "Tableland Mill Unit 2|QLD1": {
+  "capacity": 24,
+  "lat": -17.1198,
+  "lon": 145.3451,
+  "name": "Tableland Mill"
+ },
+ "Tailem Bend 2 Hybrid Renewable Power Station|SA1": {
+  "capacity": 108,
+  "lat": -35.28,
+  "lon": 139.49,
+  "name": "Tailem Bend"
+ },
+ "Tailem Bend 3 BESS|SA1": {
+  "capacity": 108,
+  "lat": -35.28,
+  "lon": 139.49,
+  "name": "Tailem Bend"
+ },
+ "Tailem Bend Solar Project 1|SA1": {
+  "capacity": 108,
+  "lat": -35.28,
+  "lon": 139.49,
+  "name": "Tailem Bend"
+ },
+ "Tallawarra Power Station|NSW1": {
+  "capacity": 440,
+  "lat": -34.5231,
+  "lon": 150.8086,
+  "name": "Tallawarra"
+ },
+ "Tamar Valley Combined Cycle Power Station|TAS1": {
+  "capacity": 209,
+  "lat": -41.1393,
+  "lon": 146.9062,
+  "name": "Tamar Valley"
+ },
+ "Taralga Wind Farm|NSW1": {
+  "capacity": 106,
+  "lat": -34.4254,
+  "lon": 149.8596,
+  "name": "Taralga"
+ },
+ "Tarong BESS|QLD1": {
+  "capacity": 1400,
+  "lat": -26.7744,
+  "lon": 151.9178,
+  "name": "Tarong"
+ },
+ "Tarong North Power Station|QLD1": {
+  "capacity": 443,
+  "lat": -26.7744,
+  "lon": 151.9178,
+  "name": "Tarong North"
+ },
+ "Tarraleah Power Station|TAS1": {
+  "capacity": 90,
+  "lat": -42.3017,
+  "lon": 146.4567,
+  "name": "Tarraleah"
+ },
+ "Tataria Bordertown Plant|SA1": {
+  "capacity": 1,
+  "lat": -36.327,
+  "lon": 140.737,
+  "name": "Tataria"
+ },
+ "The Bluff Wind Farm|SA1": {
+  "capacity": 52,
+  "lat": -33.3677,
+  "lon": 138.7938,
+  "name": "The Bluff"
+ },
+ "The Drop Power Station|NSW1": {
+  "capacity": 3,
+  "lat": -35.9735,
+  "lon": 145.9993,
+  "name": "The Drop"
+ },
+ "Timboon West Wind Farm|VIC1": {
+  "capacity": 7,
+  "lat": -38.5284,
+  "lon": 142.9162,
+  "name": "Timboon West"
+ },
+ "Torrens Island BESS|SA1": {
+  "capacity": 1280,
+  "lat": -34.8046,
+  "lon": 138.5222,
+  "name": "Torrens Island"
+ },
+ "Tower Power Plant|NSW1": {
+  "capacity": 41,
+  "lat": -34.2195,
+  "lon": 150.718,
+  "name": "Tower"
+ },
+ "Townsville Gas Turbine|QLD1": {
+  "capacity": 242,
+  "lat": -19.2004,
+  "lon": 146.6183,
+  "name": "Townsville"
+ },
+ "Traralgon Network Support Station|VIC1": {
+  "capacity": 10,
+  "lat": -37.8335,
+  "lon": 144.966,
+  "name": "Traralgon Network Support"
+ },
+ "Trevallyn Power Station|TAS1": {
+  "capacity": 93,
+  "lat": -41.4223,
+  "lon": 147.112,
+  "name": "Trevallyn"
+ },
+ "Tribute Power Station|TAS1": {
+  "capacity": 108,
+  "lat": -41.8115,
+  "lon": 145.6533,
+  "name": "Tribute"
+ },
+ "Tumut 3 Power Station|NSW1": {
+  "capacity": 616,
+  "lat": -35.9535,
+  "lon": 148.3697,
+  "name": "Tumut"
+ },
+ "Tumut Power Station|NSW1": {
+  "capacity": 616,
+  "lat": -35.9535,
+  "lon": 148.3697,
+  "name": "Tumut"
+ },
+ "Tungatinah Power Station|TAS1": {
+  "capacity": 125,
+  "lat": -42.2964,
+  "lon": 146.4559,
+  "name": "Tungatinah"
+ },
+ "Uranquinty Power Station|NSW1": {
+  "capacity": 664,
+  "lat": -35.1802,
+  "lon": 147.2157,
+  "name": "Uranquinty"
+ },
+ "Vales Point \"B\" Power Station|NSW1": {
+  "capacity": 1320,
+  "lat": -33.1646,
+  "lon": 151.5441,
+  "name": "Vales Point B"
+ },
+ "Valley Power Peaking Facility|VIC1": {
+  "capacity": 300,
+  "lat": -38.2526,
+  "lon": 146.5889,
+  "name": "Valley Aking"
+ },
+ "Veolia Ti Tree Bio Reactor|QLD1": {
+  "capacity": 2,
+  "lat": -27.6956,
+  "lon": 152.6503,
+  "name": "Veolia Ti Tree"
+ },
+ "Victoria Mill|QLD1": {
+  "capacity": 24,
+  "lat": -18.6502,
+  "lon": 146.2009,
+  "name": "Victoria Mill"
+ },
+ "WARWICK SOLAR FARM 1|QLD1": {
+  "capacity": 78,
+  "lat": -28.1832,
+  "lon": 152.0668,
+  "name": "Warwick"
+ },
+ "WARWICK SOLAR FARM 2|QLD1": {
+  "capacity": 78,
+  "lat": -28.1832,
+  "lon": 152.0668,
+  "name": "Warwick"
+ },
+ "WAUBRA WIND FARM|VIC1": {
+  "capacity": 192,
+  "lat": -37.358,
+  "lon": 143.5926,
+  "name": "Waubra"
+ },
+ "WEST KIEWA POWER STATION|VIC1": {
+  "capacity": 62,
+  "lat": -36.7597,
+  "lon": 147.1861,
+  "name": "West Kiewa"
+ },
+ "WIVENHOE POWER STATION|QLD1": {
+  "capacity": 1050,
+  "lat": -27.3722,
+  "lon": 152.6324,
+  "name": "Wivenhoe"
+ },
+ "Wagga North Solar Farm|NSW1": {
+  "capacity": 55,
+  "lat": -35.0691,
+  "lon": 147.4382,
+  "name": "Wagga North"
+ },
+ "Wallgrove BESS 1|NSW1": {
+  "capacity": 100,
+  "lat": -33.8175,
+  "lon": 150.8273,
+  "name": "Wallgrove"
+ },
+ "Wandoan BESS|QLD1": {
+  "capacity": 159,
+  "lat": -26.2636,
+  "lon": 149.7722,
+  "name": "Wandoan Solar Farm"
+ },
+ "Wandoan Solar Farm|QLD1": {
+  "capacity": 159,
+  "lat": -26.2636,
+  "lon": 149.7722,
+  "name": "Wandoan Solar Farm"
+ },
+ "Waterloo Wind Farm|SA1": {
+  "capacity": 130,
+  "lat": -33.9911,
+  "lon": 138.9157,
+  "name": "Waterloo"
+ },
+ "Wattle Point Wind Farm|SA1": {
+  "capacity": 91,
+  "lat": -35.1154,
+  "lon": 137.7187,
+  "name": "Wattle Point"
+ },
+ "Wemen Solar Farm|VIC1": {
+  "capacity": 97,
+  "lat": -34.8026,
+  "lon": 142.5433,
+  "name": "Wemen"
+ },
+ "West Illawarra Leagues Club Plant|NSW1": {
+  "capacity": 1,
+  "lat": -34.4516,
+  "lon": 150.843,
+  "name": "West Illawarra Leagues Club"
+ },
+ "West Wyalong Solar Farm|NSW1": {
+  "capacity": 105,
+  "lat": -33.7956,
+  "lon": 147.3145,
+  "name": "West Wyalong"
+ },
+ "Western Downs Battery Energy Storage System (BESS)|QLD1": {
+  "capacity": 500,
+  "lat": -26.9279,
+  "lon": 150.6015,
+  "name": "Western Downs"
+ },
+ "Western Downs GPH|QLD1": {
+  "capacity": 500,
+  "lat": -26.9279,
+  "lon": 150.6015,
+  "name": "Western Downs"
+ },
+ "White Rock Solar Farm|NSW1": {
+  "capacity": 22,
+  "lat": -29.7633,
+  "lon": 151.5502,
+  "name": "White Rock"
+ },
+ "White Rock Wind Farm|NSW1": {
+  "capacity": 22,
+  "lat": -29.7633,
+  "lon": 151.5502,
+  "name": "White Rock"
+ },
+ "Whitsunday Solar Farm|QLD1": {
+  "capacity": 57,
+  "lat": -20.5373,
+  "lon": 147.8048,
+  "name": "Whitsunday"
+ },
+ "Wilga Park B|NSW1": {
+  "capacity": 12,
+  "lat": -30.3144,
+  "lon": 149.6528,
+  "name": "Wilga Park B"
+ },
+ "Wilga Park Power Station|NSW1": {
+  "capacity": 10,
+  "lat": -30.3144,
+  "lon": 149.6528,
+  "name": "Wilga Park"
+ },
+ "Willogoleche Wind Farm|SA1": {
+  "capacity": 119,
+  "lat": -33.3936,
+  "lon": 138.8482,
+  "name": "Willogoleche"
+ },
+ "Windy Hill Wind Farm|QLD1": {
+  "capacity": 12,
+  "lat": -17.5904,
+  "lon": 145.5297,
+  "name": "Windy Hill"
+ },
+ "Wingfield 1 Landfill Gas Power Station|SA1": {
+  "capacity": 5,
+  "lat": -34.8351,
+  "lon": 138.5489,
+  "name": "Wingfield"
+ },
+ "Wingfield 2 Landfill Gas Power Station|SA1": {
+  "capacity": 5,
+  "lat": -34.8351,
+  "lon": 138.5489,
+  "name": "Wingfield"
+ },
+ "Winton North Solar Farm|VIC1": {
+  "capacity": 85,
+  "lat": -36.4997,
+  "lon": 146.1146,
+  "name": "Winton"
+ },
+ "Winton Solar Farm|VIC1": {
+  "capacity": 85,
+  "lat": -36.4997,
+  "lon": 146.1146,
+  "name": "Winton"
+ },
+ "Wollert Renewable Energy Facility|VIC1": {
+  "capacity": 7,
+  "lat": -37.5918,
+  "lon": 145.043,
+  "name": "Wollert"
+ },
+ "Wonthaggi Wind Farm|VIC1": {
+  "capacity": 12,
+  "lat": -38.6051,
+  "lon": 145.5463,
+  "name": "Wonthaggi"
+ },
+ "Woodlawn Wind Farm|NSW1": {
+  "capacity": 7,
+  "lat": -35.0593,
+  "lon": 149.5749,
+  "name": "Woodlawn"
+ },
+ "Woolooga BESS|QLD1": {
+  "capacity": 222,
+  "lat": -26.0845,
+  "lon": 152.4412,
+  "name": "Woolooga"
+ },
+ "Woolooga Solar Farm|QLD1": {
+  "capacity": 222,
+  "lat": -26.0845,
+  "lon": 152.4412,
+  "name": "Woolooga"
+ },
+ "Wyalong Solar Farm|NSW1": {
+  "capacity": 62,
+  "lat": -33.8049,
+  "lon": 147.2952,
+  "name": "Wyalong Solar Farm"
+ },
+ "Wyangala A Power Station|NSW1": {
+  "capacity": 20,
+  "lat": -33.9804,
+  "lon": 148.9474,
+  "name": "Wyangala A"
+ },
+ "Wyangala B Power Station|NSW1": {
+  "capacity": 4,
+  "lat": -33.9804,
+  "lon": 148.9474,
+  "name": "Wyangala B"
+ },
+ "YALLOURN 'W' POWER STATION|VIC1": {
+  "capacity": 1480,
+  "lat": -38.1776,
+  "lon": 146.3475,
+  "name": "Yallourn W"
+ },
+ "YAMBUK WIND FARM|VIC1": {
+  "capacity": 30,
+  "lat": -38.3053,
+  "lon": 142.0184,
+  "name": "Yambuk"
+ },
+ "Yaloak South Wind Farm|VIC1": {
+  "capacity": 28,
+  "lat": -37.7165,
+  "lon": 144.2419,
+  "name": "Yaloak South"
+ },
+ "Yarranlea Solar Farm|QLD1": {
+  "capacity": 121,
+  "lat": -27.7089,
+  "lon": 151.5327,
+  "name": "Yarranlea"
+ },
+ "Yarrawonga Hydro Power Station|VIC1": {
+  "capacity": 9,
+  "lat": -36.0095,
+  "lon": 145.9996,
+  "name": "Yarrawonga"
+ },
+ "Yarwun Power Station|QLD1": {
+  "capacity": 154,
+  "lat": -23.8302,
+  "lon": 151.1497,
+  "name": "Yarwun"
+ },
+ "Yatpool Solar Farm|VIC1": {
+  "capacity": 94,
+  "lat": -34.3807,
+  "lon": 142.2053,
+  "name": "Yatpool"
+ },
+ "Yawong Wind Farm|VIC1": {
+  "capacity": 7,
+  "lat": -36.471,
+  "lon": 143.3617,
+  "name": "Yawong"
+ },
+ "Yendon Wind Farm|VIC1": {
+  "capacity": 144,
+  "lat": -37.631,
+  "lon": 144.0225,
+  "name": "Yendon"
+ }
+}
