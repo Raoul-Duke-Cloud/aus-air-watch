@@ -51,8 +51,9 @@
     `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${layer}/default/${date || "default"}/${tms}/{z}/{y}/{x}.png`;
   const SAT = {
     "sat-smoke": { layer: "MODIS_Combined_MAIAC_L2G_AerosolOpticalDepth", tms: "GoogleMapsCompatible_Level7", max: 7, key: "smoke", opacity: 0.75 },
-    "sat-no2": { layer: "OMI_Nitrogen_Dioxide_Tropo_Column", tms: "GoogleMapsCompatible_Level6", max: 6, key: "no2", opacity: 0.7 },
-    "sat-methane": { layer: "AIRS_L3_Methane_400hPa_Volume_Mixing_Ratio_Daily_Day", tms: "GoogleMapsCompatible_Level6", max: 6, key: "methane", opacity: 0.6 },
+    "sat-no2": { layer: "TROPOMI_L2_Nitrogen_Dioxide_Tropospheric_Column", tms: "GoogleMapsCompatible_Level6", max: 6, key: "no2", opacity: 0.75 },
+    // Monthly average: a single day of AIRS only covers orbit strips, which shows as bands
+    "sat-methane": { layer: "AIRS_L3_Methane_400hPa_Volume_Mixing_Ratio_Monthly_Day", tms: "GoogleMapsCompatible_Level6", max: 6, key: "methane", opacity: 0.6 },
   };
   const FIRES_WMS = "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1" +
     "&LAYERS=VIIRS_NOAA20_Thermal_Anomalies_375m_All&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=true&SRS=EPSG%3A3857" +
@@ -314,7 +315,8 @@
     const d = m.gibs_dates || {};
     document.querySelectorAll("[data-date]").forEach((s) => {
       const v = d[s.dataset.date];
-      s.textContent = v ? new Date(v + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "short" }) : "";
+      const opts = s.dataset.date === "methane" ? { month: "short", year: "numeric" } : { day: "numeric", month: "short" };
+      s.textContent = v ? new Date(v + "T00:00:00").toLocaleDateString("en-AU", opts) : "";
     });
   }
 

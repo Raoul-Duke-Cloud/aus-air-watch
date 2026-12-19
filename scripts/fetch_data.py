@@ -80,8 +80,8 @@ SECTORS = {
 }
 
 GIBS_LAYERS = {
-    "methane": "AIRS_L3_Methane_400hPa_Volume_Mixing_Ratio_Daily_Day",
-    "no2": "OMI_Nitrogen_Dioxide_Tropo_Column",
+    "methane": "AIRS_L3_Methane_400hPa_Volume_Mixing_Ratio_Monthly_Day",
+    "no2": "TROPOMI_L2_Nitrogen_Dioxide_Tropospheric_Column",
     "smoke": "MODIS_Combined_MAIAC_L2G_AerosolOpticalDepth",
     "fires": "VIIRS_NOAA20_Thermal_Anomalies_375m_All",
 }
