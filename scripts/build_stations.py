@@ -67,6 +67,19 @@ def main():
     for m in misses:
         print("  -", m)
 
+    # WA (WEM): AEMO facility codes start with the Open Electricity station code
+    wa = {}
+    for f in fac:
+        p, g = f["properties"], f.get("geometry") or {}
+        if p.get("network") != "WEM" or not g.get("coordinates"):
+            continue
+        fuels = [u.get("fuel_tech") for u in p.get("duid_data") or [] if u.get("fuel_tech")]
+        wa[p["station_code"]] = {"name": p["name"], "lon": round(g["coordinates"][0], 4), "lat": round(g["coordinates"][1], 4),
+                                 "capacity": round(p["capacity_registered"]) if p.get("capacity_registered") else None,
+                                 "fuel": max(set(fuels), key=fuels.count) if fuels else None}
+    (ROOT / "reference" / "wa_facilities.json").write_text(json.dumps(wa, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf8")
+    print(f"WA: {len(wa)} facilities")
+
 
 if __name__ == "__main__":
     main()

@@ -16,14 +16,14 @@ concurrency:
 jobs:
   nem:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
 
       - name: Load previous data (for the 24 h history)
         run: |
           mkdir -p prev out
-          if git fetch -q --depth=1 origin live; then git show origin/live:nem.json > prev/nem.json || true; fi
+          if git fetch -q --depth=1 origin live; then git show origin/live:nem.json > prev/nem.json || true; git show origin/live:aircraft.json > out/aircraft.json 2>/dev/null || rm -f out/aircraft.json; fi
 
       - name: Fetch AEMO data
         run: python3 scripts/fetch_nem.py --prev prev/nem.json --out out
@@ -36,6 +36,6 @@ jobs:
           git init -q -b live
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add nem.json nem_stations.json
+          git add -A
           git commit -q -m "Grid data $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" live

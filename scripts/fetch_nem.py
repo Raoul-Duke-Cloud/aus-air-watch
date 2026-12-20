@@ -18,6 +18,7 @@ import io
 import json
 import re
 import sys
+import time
 import urllib.request
 import zipfile
 from collections import defaultdict
@@ -93,6 +94,120 @@ def parse_time(s):
     return datetime.strptime(s, "%Y/%m/%d %H:%M:%S").replace(tzinfo=AEST)
 
 
+FCAS = {"RAISEREGRRP": "raise_reg", "LOWERREGRRP": "lower_reg", "RAISE1SECRRP": "raise_1s", "LOWER1SECRRP": "lower_1s",
+        "RAISE6SECRRP": "raise_6s", "LOWER6SECRRP": "lower_6s", "RAISE60SECRRP": "raise_60s", "LOWER60SECRRP": "lower_60s",
+        "RAISE5MINRRP": "raise_5m", "LOWER5MINRRP": "lower_5m"}
+
+
+def fetch_forecast():
+    """AEMO price/demand forecasts: 5-minute for the next hour (P5MIN), half-hourly to end of tomorrow (Predispatch)."""
+    out = {}
+    p5 = zip_tables(latest_zip("P5_Reports"))
+    rows = [r for r in p5.get("REGIONSOLUTION", []) if r.get("INTERVENTION") == "0"]
+    pts = defaultdict(dict)
+    for r in rows:
+        if r["REGIONID"] in REGIONS:
+            pts[parse_time(r["INTERVAL_DATETIME"]).isoformat()][r["REGIONID"]] = [round(num(r["RRP"]), 2), round(num(r["TOTALDEMAND"]) or 0)]
+    out["p5"] = {"run": parse_time(rows[0]["RUN_DATETIME"]).isoformat() if rows else None,
+                 "points": [{"t": t, **v} for t, v in sorted(pts.items())]}
+    pd = zip_tables(latest_zip("PredispatchIS_Reports"))
+    dem = {(r["REGIONID"], r["DATETIME"]): num(r["TOTALDEMAND"]) for r in pd.get("REGION_SOLUTION", []) if r.get("INTERVENTION") == "0"}
+    pts = defaultdict(dict)
+    for r in pd.get("REGION_PRICES", []):
+        if r["REGIONID"] in REGIONS and r.get("INTERVENTION") == "0":
+            d = dem.get((r["REGIONID"], r["DATETIME"]))
+            pts[parse_time(r["DATETIME"]).isoformat()][r["REGIONID"]] = [round(num(r["RRP"]), 2), None if d is None else round(d)]
+    out["predispatch"] = {"points": [{"t": t, **v} for t, v in sorted(pts.items())]}
+    return out
+
+
+# --- Western Australia (WEM): separate grid, AEMO WA data, every 5 minutes ---
+WA_BASE = "https://data.wa.aemo.com.au/public/market-data/wemde/dispatchSolution/dispatchData/current/"
+# Typical sent-out emission factors, t CO2-e/MWh (CDEII covers the NEM only)
+WA_FACTOR = {"coal_black": 1.0, "gas_ccgt": 0.40, "gas_ocgt": 0.60, "gas_recip": 0.55, "gas_steam": 0.55, "distillate": 0.80}
+WA_GROUP = {"coal_black": "coal_black", "gas_ccgt": "gas", "gas_ocgt": "gas", "gas_recip": "gas", "gas_steam": "gas",
+            "distillate": "liquid", "wind": "wind", "solar_utility": "solar", "battery_discharging": "battery",
+            "battery": "battery", "bioenergy_biogas": "bio", "bioenergy_biomass": "bio", "hydro": "hydro"}
+
+
+def wa_fuel(code, st):
+    """Fuel tech for a WA facility code; the unit suffix beats the station's main fuel."""
+    c = code.upper()
+    for pat, fuel in ((r"_WF\d|WIND", "wind"), (r"_PV\d|SOLAR|_SF", "solar_utility"), (r"ESR|BESS|BATT", "battery"),
+                      (r"_CCG", "gas_ccgt"), (r"_GT\d|_EG$|COG|_U\d", "gas_ocgt"), (r"WTE", "bioenergy_biomass")):
+        if re.search(pat, c):
+            return fuel
+    if c.startswith(("BW1_", "BW2_", "COLLIE_G", "MUJA_G")):
+        return "coal_black"
+    return (st or {}).get("fuel")
+
+
+def fetch_wa():
+    html = get(WA_BASE).decode("latin1")
+    files = sorted(re.findall(r'HREF="[^"]*/(ReferenceDispatchSolution_\d+\.json)"', html, re.I))
+    data = json.loads(get(WA_BASE + files[-1], timeout=120))["data"]
+    sols = data["solutionData"]
+    fac = json.loads((ROOT / "reference" / "wa_facilities.json").read_text(encoding="utf8"))
+    codes = sorted(fac, key=len, reverse=True)
+
+    def price(sol):
+        return next((c["shadowPrice"] for c in sol.get("constraints", []) if c["id"] == "SystemEnergyBalance"), None)
+
+    first = sols[0]
+    energy = next(s for s in first["schedule"] if s["marketService"] == "energy")["facilitySchedule"]
+    mix, co2, stations = defaultdict(float), 0.0, {}
+    for f in energy:
+        code, mw = f["facilityCode"], f["quantity"] or 0.0
+        if "_DSP" in code or "_LD" in code or abs(mw) < 0.05:
+            continue  # demand-side programmes and loads
+        sc = next((c for c in codes if code.upper().startswith(c.upper())), None)
+        st = fac.get(sc)
+        if code.upper().startswith(("BW1_", "BW2_")):
+            sc, st = "BLUEWATERS", fac.get("BLUEWATERS")
+        fuel = wa_fuel(code, st) or "other"
+        group = WA_GROUP.get(fuel, "other")
+        if group == "battery" and mw < 0:
+            mix["battery_charging"] += mw
+        else:
+            mix[group] += max(mw, 0)
+        e = max(mw, 0) * WA_FACTOR.get(fuel, 0.0)
+        co2 += e
+        key = sc or code
+        s = stations.setdefault(key, {"name": (st or {}).get("name") or code.replace("_", " ").title(), "region": "WEM",
+                                      "fuel": group, "mw": 0.0, "co2": 0.0, "capacity": (st or {}).get("capacity"),
+                                      "lat": (st or {}).get("lat"), "lon": (st or {}).get("lon"), "fuel_mw": defaultdict(float)})
+        s["mw"] += mw
+        s["co2"] += e
+        s["fuel_mw"][group] += abs(mw)
+    supply = sum(v for k, v in mix.items() if k != "battery_charging")
+    renew = sum(v for k, v in mix.items() if k in RENEWABLE)
+    wa = {
+        "interval": first["dispatchInterval"], "price": None if price(first) is None else round(price(first), 2),
+        "generation": round(supply), "mix": {k: round(v) for k, v in sorted(mix.items()) if abs(v) >= 0.5},
+        "co2_t_per_h": round(co2), "intensity": round(co2 / supply * 1000) if supply > 0 else None,
+        "renewable_pct": round(renew / supply * 100, 1) if supply > 0 else None,
+        "forecast": [{"t": s["dispatchInterval"], "price": None if price(s) is None else round(price(s), 2)} for s in sols],
+    }
+    st_out = [{**{k: v for k, v in s.items() if k != "fuel_mw"}, "fuel": max(s["fuel_mw"], key=s["fuel_mw"].get),
+               "mw": round(s["mw"], 1), "co2": round(s["co2"], 1)} for s in stations.values()]
+    return wa, st_out
+
+
+# --- Aviation: aircraft over Australia from OpenSky (anonymous, rate-limited) ---
+def fetch_aircraft():
+    raw = json.loads(get("https://opensky-network.org/api/states/all?lamin=-45&lomin=110&lamax=-9&lomax=156", timeout=40))
+    planes = []
+    for s in raw.get("states") or []:
+        lon, lat, alt, ground, vel = s[5], s[6], s[7] if s[7] is not None else s[13], s[8], s[9]
+        if lon is None or lat is None or ground:
+            continue
+        v = vel or 0
+        # Rough fuel burn class by speed: light aircraft/helicopters, turboprops/regional, jets
+        cls = "light" if v < 90 else "regional" if v < 175 else "jet"
+        planes.append([round(lon, 3), round(lat, 3), round((alt or 0) / 100) * 100, round(v), cls, (s[1] or "").strip(), s[2] or ""])
+    return {"time": raw.get("time"), "planes": planes}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--prev", help="previous nem.json, for history")
@@ -109,6 +224,7 @@ def main():
     for r in price_rows:
         if r["REGIONID"] in regions:
             regions[r["REGIONID"]]["price"] = round(num(r["RRP"]), 2)
+            regions[r["REGIONID"]]["fcas"] = {v: round(num(r[k]), 2) for k, v in FCAS.items() if num(r.get(k)) is not None}
     for r in d["REGIONSUM"]:
         if r["REGIONID"] in regions and r.get("INTERVENTION") == "0":
             regions[r["REGIONID"]].update({
@@ -236,6 +352,44 @@ def main():
     cutoff = (interval - timedelta(hours=HISTORY_HOURS)).isoformat()
     history = sorted((h for h in history if h["t"] > cutoff), key=lambda h: h["t"])
 
+    # --- forecasts, WA, aviation: each optional ---
+    prev = {}
+    if args.prev:
+        try:
+            prev = json.loads(Path(args.prev).read_text(encoding="utf8"))
+        except Exception:
+            pass
+    try:
+        forecast = fetch_forecast()
+    except Exception as e:
+        forecast = None
+        print("forecast failed:", e, file=sys.stderr)
+    wa_stations = []
+    try:
+        wa, wa_stations = fetch_wa()
+        wa_hist = [h for h in prev.get("wa", {}).get("history", []) if h["t"] != wa["interval"]]
+        wa_hist.append({"t": wa["interval"], "v": [wa["price"], wa["intensity"], wa["renewable_pct"], wa["co2_t_per_h"], wa["generation"]]})
+        cutoff_wa = (datetime.fromisoformat(wa["interval"]) - timedelta(hours=HISTORY_HOURS)).isoformat()
+        wa["history"] = sorted((h for h in wa_hist if datetime.fromisoformat(h["t"]) > datetime.fromisoformat(cutoff_wa)), key=lambda h: h["t"])
+    except Exception as e:
+        wa = prev.get("wa")
+        print("WA failed:", e, file=sys.stderr)
+
+    # OpenSky allows about 400 anonymous credits a day; a box this size costs 4. Fetch every 20 minutes.
+    aviation, planes = prev.get("aviation"), None
+    if not aviation or time.time() - (aviation.get("time") or 0) > 19 * 60:
+        try:
+            a = fetch_aircraft()
+            planes = a["planes"]
+            burn = {"light": 0.05, "regional": 0.8, "jet": 2.8}  # tonnes of fuel per hour, typical
+            by = defaultdict(int)
+            for pl in planes:
+                by[pl[4]] += 1
+            aviation = {"time": a["time"], "count": len(planes), "by_class": dict(by),
+                        "co2_t_per_h": round(sum(burn[k] * n for k, n in by.items()) * 3.16)}
+        except Exception as e:
+            print("aircraft failed:", e, file=sys.stderr)
+
     # --- stations with locations ---
     locs = json.loads((ROOT / "reference" / "station_locations.json").read_text(encoding="utf8"))
     st_out = []
@@ -249,6 +403,7 @@ def main():
             "capacity": (loc or {}).get("capacity"),
             "lat": (loc or {}).get("lat"), "lon": (loc or {}).get("lon"),
         })
+    st_out += wa_stations
     st_out.sort(key=lambda s: -abs(s["mw"]))
 
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
@@ -257,10 +412,16 @@ def main():
         "rooftop_interval": rooftop_time, "cdeii_week": cdeii_week,
         "nem": nem, "regions": regions, "interconnectors": flows, "history": history,
         "unmatched_mw": round(unknown_mw),
+        "forecast": forecast, "wa": wa, "aviation": aviation,
     }
     (out_dir / "nem.json").write_text(json.dumps(result, separators=(",", ":")), encoding="utf8")
     (out_dir / "nem_stations.json").write_text(json.dumps({"generated": now, "interval": stamp, "stations": st_out},
                                                           ensure_ascii=False, separators=(",", ":")), encoding="utf8")
+    if planes is not None:
+        (out_dir / "aircraft.json").write_text(json.dumps({"time": aviation["time"], "planes": planes}, ensure_ascii=False,
+                                                           separators=(",", ":")), encoding="utf8")
+    print(f"WA: {(wa or {}).get('generation')} MW, {(wa or {}).get('co2_t_per_h')} t/h; aircraft: {(aviation or {}).get('count')}; "
+          f"forecast points: {len((forecast or {}).get('predispatch', {}).get('points', []))}")
     print(f"{stamp}: NEM {nem['generation']} MW, {nem['co2_t_per_h']} t/h, {nem['intensity']} kg/MWh, "
           f"{nem['renewable_pct']}% renewable, ${nem['price']}/MWh; history {len(history)} points")
 

@@ -25,7 +25,7 @@
 
     <nav class="tabs" role="tablist" aria-label="Views">
       <button role="tab" id="tabBtn-air" aria-controls="tab-air" aria-selected="true" data-tab="air">Air &amp; fire</button>
-      <button role="tab" id="tabBtn-grid" aria-controls="tab-grid" aria-selected="false" data-tab="grid">Electricity grid</button>
+      <button role="tab" id="tabBtn-grid" aria-controls="tab-grid" aria-selected="false" data-tab="grid">Grid &amp; transport</button>
     </nav>
 
     <div class="panel-body" id="panelBody">
@@ -59,7 +59,8 @@
           </div>
           <div class="seg" role="radiogroup" aria-label="Pollutant" id="pollutants"></div>
           <ol class="scale" id="scale"></ol>
-          <label class="check small"><input type="checkbox" id="showModel" checked> Include model estimates (outside NSW)</label>
+          <div class="seg seg-small seg-region" role="radiogroup" aria-label="Show readings for" id="regionFilter"></div>
+          <label class="check small"><input type="checkbox" id="showModel" checked> Include model estimates where there's no station</label>
         </section>
 
         <section class="block">
@@ -95,14 +96,21 @@
           <p class="fine">A smooth, gap-free estimate from the Copernicus atmosphere model on a 1.5° grid, refreshed every 3 hours. Good for seeing smoke and dust plumes move; too coarse for single suburbs.</p>
         </section>
 
+        <section class="block">
+          <div class="block-head"><h2>What the pollutants are</h2><span class="hint">tap to open</span></div>
+          <div class="glossary" id="glossary"></div>
+          <p class="fine"><b>Pollen:</b> there's no free, live pollen feed for Australia yet. Counts come from a handful of university traps (AusPollen, Melbourne Pollen) published as forecasts, and the global model used here only covers pollen in Europe.</p>
+        </section>
+
         <section class="block sources">
           <h2>Sources</h2>
           <ul>
-            <li><b>NSW EPA</b> air quality monitoring network, hourly averages</li>
+            <li><b>NSW EPA</b>, <b>Queensland Government</b>, <b>ACT Health</b> and <b>EPA Tasmania</b> monitoring stations (Victoria, SA and WA don't offer an open feed without registration)</li>
             <li><b>Open-Meteo / Copernicus CAMS</b> modelled air quality and pollution fields</li>
             <li><b>Carbon Mapper</b> methane plumes from aircraft and satellites</li>
             <li><b>Digital Earth Australia</b> fire hotspots · <b>NSW RFS</b> major incidents</li>
             <li><b>NASA</b> VIIRS active fires and Black Marble imagery (GIBS)</li>
+            <li><b>OpenFreeMap</b> / OpenStreetMap base map · <b>Photon</b> place search</li>
           </ul>
           <p class="fine">The AQI compares each hourly reading with the national (NEPM) standard, so 100 means a reading at the limit. Some standards are set for longer averages, which makes hourly scores indicative. Model estimates cover a ~40 km grid and miss local sources.</p>
         </section>
@@ -152,8 +160,20 @@
         </section>
 
         <section class="block">
+          <div class="block-head"><h2>Price forecast</h2><span class="hint" id="fcHint"></span></div>
+          <div class="charts" id="nemForecast"></div>
+          <p class="fine">AEMO's own forecasts: 5-minute for the next hour, then half-hourly to early tomorrow. They change as bids and weather change.</p>
+        </section>
+
+        <section class="block">
           <div class="block-head"><h2>States</h2><span class="hint">tap to zoom</span></div>
           <div class="regions" id="regions"></div>
+        </section>
+
+        <section class="block">
+          <div class="block-head"><h2>Grid backup prices (FCAS)</h2><span class="hint" id="fcasHint"></span></div>
+          <p class="fine">What AEMO pays, $/MW per hour, for capacity on standby to steady the grid's frequency: "raise" if supply suddenly drops, "lower" if it spikes. Regulation is the continuous fine-tuning.</p>
+          <div class="fcas" id="fcas"></div>
         </section>
 
         <section class="block">
@@ -166,9 +186,28 @@
           <ol class="rank" id="emitters"></ol>
         </section>
 
+        <section class="block" id="transport">
+          <div class="block-head"><h2>Transport emissions</h2><span class="hint">estimates</span></div>
+          <div class="summary">
+            <div class="stat">
+              <span class="stat-label">Road, now (modelled)</span>
+              <span class="stat-value"><span id="roadCo2">–</span> <small>t/h</small></span>
+              <span class="stat-sub" id="roadSub"></span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Aircraft in the air</span>
+              <span class="stat-value"><span id="airCo2">–</span> <small>t/h</small></span>
+              <span class="stat-sub" id="airSub"></span>
+            </div>
+          </div>
+          <div class="compare" id="compare"></div>
+          <p class="fine"><b>Road</b> spreads the national inventory's road transport total (about 86 Mt CO₂-e a year, ≈85% of transport's 100.8 Mt in the year to Dec 2025) over a typical weekday or weekend traffic pattern. It shows the daily rhythm, not today's real traffic. <b>Aviation</b> counts the aircraft OpenSky sees airborne over Australia (refreshed every 20 minutes) times a typical fuel burn for their speed class: about 2.8 t of fuel an hour for jets, 0.8 for turboprops and regional jets, 0.05 for light aircraft. Shipping needs a paid or registered ship-tracking feed, so it isn't included.</p>
+        </section>
+
         <section class="block">
           <div class="block-head"><h2>Map layers</h2></div>
           <div class="layers">
+            <label class="check"><input type="checkbox" data-layer="aircraft"><span class="key key-plane"></span> Aircraft in the air (OpenSky) <span class="date" id="planeTime"></span></label>
             <label class="check"><input type="checkbox" data-layer="stations" checked><span class="key key-station"></span> Power stations, sized by live output</label>
             <label class="check"><input type="checkbox" data-layer="flows" checked><span class="key key-flow"></span> Interconnector flows</label>
             <label class="check"><input type="checkbox" id="gridShowFossilOnly"> Coal and gas only</label>
@@ -177,10 +216,12 @@
 
         <section class="block sources">
           <h2>How this is calculated</h2>
-          <p class="fine">Every 5 minutes, the output of each generating unit (AEMO SCADA) is multiplied by that unit's emission factor from AEMO's Carbon Dioxide Equivalent Intensity Index (CDEII). Intensity divides those emissions by all generation, including AEMO's rooftop solar estimate. The live figure uses gross output, so it runs a little above AEMO's official weekly CDEII, shown alongside. Prices, demand and flows come from AEMO dispatch. Western Australia and the NT are not part of the NEM.</p>
+          <p class="fine">Every 5 minutes, the output of each generating unit (AEMO SCADA) is multiplied by that unit's emission factor from AEMO's Carbon Dioxide Equivalent Intensity Index (CDEII). Intensity divides those emissions by all generation, including AEMO's rooftop solar estimate. The live figure uses gross output, so it runs a little above AEMO's official weekly CDEII, shown alongside. Prices, demand and flows come from AEMO dispatch. Western Australia runs its own grid (the WEM): its figures come from AEMO WA's 5-minute dispatch, with typical emission factors for each fuel (CDEII doesn't cover WA), and exclude rooftop solar. The NT's grids publish no live data.</p>
           <ul>
             <li><b>AEMO NEMWEB</b> dispatch, unit SCADA, rooftop PV, CDEII</li>
-            <li><b>Open Electricity</b> power station locations</li>
+            <li><b>AEMO WA</b> Wholesale Electricity Market dispatch</li>
+            <li><b>Open Electricity</b> power station locations · <b>OpenSky Network</b> aircraft</li>
+            <li><b>DCCEEW</b> National Greenhouse Gas Inventory (road transport baseline)</li>
           </ul>
         </section>
       </div>
@@ -189,8 +230,14 @@
 
   <main class="map-wrap">
     <div id="map" role="region" aria-label="Map of Australia"></div>
+    <div class="search">
+      <input id="search" type="search" placeholder="Go to a town, station or power plant" autocomplete="off" spellcheck="false"
+        role="combobox" aria-expanded="false" aria-controls="searchList" aria-autocomplete="list" aria-label="Search places">
+      <ul id="searchList" role="listbox" hidden></ul>
+    </div>
     <div class="map-tools">
-      <button id="projBtn" type="button" aria-pressed="true">Flat map</button>
+      <button id="projBtn" type="button" aria-pressed="false">Globe</button>
+      <button id="nightBtn" type="button" aria-pressed="false" title="NASA satellite view of city lights at night">Night lights</button>
       <button id="homeBtn" type="button">Reset view</button>
     </div>
     <div class="toast" id="toast" hidden></div>

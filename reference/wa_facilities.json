@@ -1,0 +1,380 @@
+{
+ "ALBANY": {
+  "capacity": 22,
+  "fuel": "wind",
+  "lat": -35.0658,
+  "lon": 117.7975,
+  "name": "Albany"
+ },
+ "ALCOA_WGP": {
+  "capacity": 418,
+  "fuel": "gas_ocgt",
+  "lat": -32.9043,
+  "lon": 115.9204,
+  "name": "Wagerup"
+ },
+ "ALINTA_PNJ": {
+  "capacity": 286,
+  "fuel": "gas_ocgt",
+  "lat": -32.6472,
+  "lon": 115.9469,
+  "name": "Pinjara"
+ },
+ "ALINTA_WWF": {
+  "capacity": 89,
+  "fuel": "wind",
+  "lat": -28.9025,
+  "lon": 114.8927,
+  "name": "Walkaway"
+ },
+ "AMBRISOLAR": {
+  "capacity": 1,
+  "fuel": "solar_utility",
+  "lat": -32.1034,
+  "lon": 115.8085,
+  "name": "Metro"
+ },
+ "ATLAS": {
+  "capacity": 1,
+  "fuel": "bioenergy_biogas",
+  "lat": -31.8645,
+  "lon": 115.8183,
+  "name": "Mirrabooka"
+ },
+ "BADGINGARRA": {
+  "capacity": 130,
+  "fuel": "wind",
+  "lat": -30.4399,
+  "lon": 115.324,
+  "name": "Badgingarra"
+ },
+ "BIOGAS01": {
+  "capacity": 2,
+  "fuel": "bioenergy_biogas",
+  "lat": -32.1038,
+  "lon": 115.8958,
+  "name": "Richgro"
+ },
+ "BLAIRFOX_KARAKIN": {
+  "capacity": 5,
+  "fuel": "wind",
+  "lat": -30.9422,
+  "lon": 115.3666,
+  "name": "Karakin"
+ },
+ "BLAIRFOX_WESTHILLS": {
+  "capacity": 5,
+  "fuel": "wind",
+  "lat": -30.8581,
+  "lon": 115.4633,
+  "name": "West Hills"
+ },
+ "BLUEWATERS": {
+  "capacity": 434,
+  "fuel": "coal_black",
+  "lat": -33.3307,
+  "lon": 116.226,
+  "name": "Bluewaters"
+ },
+ "BREMER_BAY": {
+  "capacity": 1,
+  "fuel": "wind",
+  "lat": -34.399,
+  "lon": 119.3894,
+  "name": "Bremer Bay"
+ },
+ "BRIDGETOWN_BIOMASS_PLANT": {
+  "capacity": 40,
+  "fuel": "bioenergy_biomass",
+  "lat": -34.3332,
+  "lon": 116.1085,
+  "name": "Manjimup"
+ },
+ "COCKBURN": {
+  "capacity": 250,
+  "fuel": "gas_ccgt",
+  "lat": -32.2001,
+  "lon": 115.774,
+  "name": "Cockburn"
+ },
+ "COLLIE": {
+  "capacity": 318,
+  "fuel": "coal_black",
+  "lat": -33.3415,
+  "lon": 116.2622,
+  "name": "Collie"
+ },
+ "DCWL_DENMARK": {
+  "capacity": 1,
+  "fuel": "wind",
+  "lat": -35.037,
+  "lon": 117.319,
+  "name": "Denmark"
+ },
+ "EDWFMAN": {
+  "capacity": 80,
+  "fuel": "wind",
+  "lat": -30.4756,
+  "lon": 115.3791,
+  "name": "Emu Downs"
+ },
+ "FLATROCKS": {
+  "capacity": 76,
+  "fuel": "wind",
+  "lat": -33.9931,
+  "lon": 117.3545,
+  "name": "Flat Rocks"
+ },
+ "GOSNELLS": {
+  "capacity": 1,
+  "fuel": "bioenergy_biogas",
+  "lat": -32.0795,
+  "lon": 115.8951,
+  "name": "Gosnells"
+ },
+ "GRASMERE": {
+  "capacity": 14,
+  "fuel": "wind",
+  "lat": -35.0658,
+  "lon": 117.7975,
+  "name": "Grasmere"
+ },
+ "GREENOUGH_RIVER": {
+  "capacity": 10,
+  "fuel": "solar_utility",
+  "lat": -28.9038,
+  "lon": 115.1094,
+  "name": "Greenough River"
+ },
+ "HENDERSON_RENEWABLE": {
+  "capacity": 3,
+  "fuel": "bioenergy_biogas",
+  "lat": -32.164,
+  "lon": 115.7907,
+  "name": "Henderson"
+ },
+ "INVESTEC_COLLGAR": {
+  "capacity": 206,
+  "fuel": "wind",
+  "lat": -31.5975,
+  "lon": 118.4906,
+  "name": "Collgar"
+ },
+ "KALAMUNDA_SG": {
+  "capacity": 1,
+  "fuel": "bioenergy_biogas",
+  "lat": -32.0033,
+  "lon": 116.0749,
+  "name": "Kalamunda"
+ },
+ "KALBARRI": {
+  "capacity": 2,
+  "fuel": "wind",
+  "lat": -27.8983,
+  "lon": 114.1924,
+  "name": "Kalbarri"
+ },
+ "KEMERTON": {
+  "capacity": 309,
+  "fuel": "gas_ocgt",
+  "lat": -33.1636,
+  "lon": 115.7811,
+  "name": "Kemerton"
+ },
+ "KWINANA": {
+  "capacity": 292,
+  "fuel": "gas_ocgt",
+  "lat": -32.1972,
+  "lon": 115.7754,
+  "name": "Kwinana"
+ },
+ "KWINANA_ESR": {
+  "capacity": 100,
+  "fuel": "battery_discharging",
+  "lat": -32.1983,
+  "lon": 115.7786,
+  "name": "Kwinana Battery"
+ },
+ "MERSOLAR": {
+  "capacity": 100,
+  "fuel": "solar_utility",
+  "lat": -31.5452,
+  "lon": 118.2281,
+  "name": "Merredin"
+ },
+ "MUJA": {
+  "capacity": 619,
+  "fuel": "coal_black",
+  "lat": -33.4458,
+  "lon": 116.3067,
+  "name": "Muja CD"
+ },
+ "MUJA_AB": {
+  "capacity": null,
+  "fuel": "coal_black",
+  "lat": -33.4458,
+  "lon": 116.3067,
+  "name": "Muja AB"
+ },
+ "MUNGARRA": {
+  "capacity": 117,
+  "fuel": "gas_ocgt",
+  "lat": -28.8879,
+  "lon": 115.116,
+  "name": "Mungarra"
+ },
+ "MWF_MUMBIDA": {
+  "capacity": 55,
+  "fuel": "wind",
+  "lat": -29.0111,
+  "lon": 114.9662,
+  "name": "Mumbida"
+ },
+ "NAMKKN_MERR": {
+  "capacity": 93,
+  "fuel": "gas_ocgt",
+  "lat": -31.5427,
+  "lon": 118.2269,
+  "name": "Merredin"
+ },
+ "NEWGEN_KWINANA": {
+  "capacity": 335,
+  "fuel": "gas_ccgt",
+  "lat": -32.202,
+  "lon": 115.7732,
+  "name": "Newgen Kwinana"
+ },
+ "NEWGEN_NEERABUP": {
+  "capacity": 342,
+  "fuel": "gas_ocgt",
+  "lat": -31.6712,
+  "lon": 115.7989,
+  "name": "Neerabup"
+ },
+ "NORTHAM_SF": {
+  "capacity": 8,
+  "fuel": "solar_utility",
+  "lat": -31.6516,
+  "lon": 116.7115,
+  "name": "Northam"
+ },
+ "PERTHENERGY_KWINANA": {
+  "capacity": 116,
+  "fuel": "gas_ocgt",
+  "lat": -32.224,
+  "lon": 115.7785,
+  "name": "Kwinana Swift"
+ },
+ "PINJAR": {
+  "capacity": 601,
+  "fuel": "gas_ocgt",
+  "lat": -31.5585,
+  "lon": 115.8185,
+  "name": "Pinjar"
+ },
+ "PRK_AG": {
+  "capacity": 110,
+  "fuel": "gas_ocgt",
+  "lat": -30.738,
+  "lon": 121.5063,
+  "name": "Parkeston"
+ },
+ "RED_HILL": {
+  "capacity": 4,
+  "fuel": "bioenergy_biogas",
+  "lat": -31.8306,
+  "lon": 116.1009,
+  "name": "Red Hill"
+ },
+ "ROCKINGHAM": {
+  "capacity": 4,
+  "fuel": "bioenergy_biogas",
+  "lat": -32.2875,
+  "lon": 115.8159,
+  "name": "Rockingham"
+ },
+ "SKYFRM_MTBARKER": {
+  "capacity": 2,
+  "fuel": "wind",
+  "lat": -34.6012,
+  "lon": 117.6439,
+  "name": "Mount Barker"
+ },
+ "SOUTH_CARDUP": {
+  "capacity": 4,
+  "fuel": "bioenergy_biogas",
+  "lat": -32.2664,
+  "lon": 116.0193,
+  "name": "South Cardup"
+ },
+ "STHRNCRS": {
+  "capacity": 42,
+  "fuel": "gas_ocgt",
+  "lat": -31.1919,
+  "lon": 121.6719,
+  "name": "Kambalda"
+ },
+ "TAMALA_PARK": {
+  "capacity": 5,
+  "fuel": "bioenergy_biogas",
+  "lat": -31.7062,
+  "lon": 115.7257,
+  "name": "Tamala Park"
+ },
+ "TESLA_GERALDTON": {
+  "capacity": 10,
+  "fuel": "distillate",
+  "lat": -28.7908,
+  "lon": 114.6918,
+  "name": "Geraldton"
+ },
+ "TESLA_KEMERTON": {
+  "capacity": 10,
+  "fuel": "distillate",
+  "lat": -33.2117,
+  "lon": 115.7606,
+  "name": "Kemerton"
+ },
+ "TESLA_NORTHAM": {
+  "capacity": 10,
+  "fuel": "distillate",
+  "lat": -31.6429,
+  "lon": 116.8475,
+  "name": "Northam"
+ },
+ "TESLA_PICTON": {
+  "capacity": 10,
+  "fuel": "distillate",
+  "lat": -33.3566,
+  "lon": 115.721,
+  "name": "Picton"
+ },
+ "TIWEST_COG1": {
+  "capacity": 120,
+  "fuel": "gas_ocgt",
+  "lat": -32.2291,
+  "lon": 115.7744,
+  "name": "Kwinana Cogen"
+ },
+ "WARRADARGE": {
+  "capacity": 180,
+  "fuel": "wind",
+  "lat": -30.0417,
+  "lon": 115.346,
+  "name": "Warradarge"
+ },
+ "WEST_KALGOORLIE": {
+  "capacity": 64,
+  "fuel": "distillate",
+  "lat": -30.7804,
+  "lon": 121.4215,
+  "name": "West Kalgoorlie"
+ },
+ "YANDIN": {
+  "capacity": 214,
+  "fuel": "wind",
+  "lat": -30.681,
+  "lon": 115.6942,
+  "name": "Yandin"
+ }
+}

@@ -211,6 +211,85 @@ def fetch_nsw():
     return out, f"{newest[0]} {newest[1]:02d}:00 local"
 
 
+# --- Other state networks ------------------------------------------------------
+QLD_PARAMS = {"Particle PM2.5": ("pm25", 1), "Particle PM10": ("pm10", 1), "Nitrogen dioxide": ("no2", 100),
+              "Ozone": ("o3", 100), "Sulfur dioxide": ("so2", 100), "Carbon monoxide": ("co", 1)}  # ppm -> pphm
+
+
+def station(id_, name, region, state, lat, lon, values, time_label, network):
+    values = {k: v for k, v in values.items() if v is not None and v >= 0}
+    return {"id": id_, "name": name, "region": region, "state": state, "source": "station", "network": network,
+            "lat": round(lat, 4), "lon": round(lon, 4), "values": values, "time_label": time_label,
+            "category": overall({k: v for k, v in values.items() if k in BANDS})}
+
+
+def fetch_qld():
+    """Queensland Department of Environment hourly feed (XML)."""
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(get("https://apps.des.qld.gov.au/air-quality/xml/feed.php?category=1&region=ALL"))
+    out = []
+    for region in root.iter("region"):
+        for s in region.iter("station"):
+            vals = {}
+            for m in s.iter("measurement"):
+                p = QLD_PARAMS.get(m.get("name"))
+                if p and (m.text or "").strip():
+                    try:
+                        vals[p[0]] = round(float(m.text) * p[1], 2)
+                    except ValueError:
+                        pass
+            if not vals:
+                continue
+            hour = int(s.get("measurementhour") or 0)
+            out.append(station("qld-" + re.sub(r"\W+", "-", s.get("name").lower()), s.get("name"), region.get("name"), "QLD",
+                               float(s.get("latitude")), float(s.get("longitude")), vals,
+                               f"{hour - 1:02d}:00–{hour:02d}:00, {s.get('measurementdate')}", "Queensland Government"))
+    return out
+
+
+def fetch_act():
+    """ACT Health hourly data (Socrata open data)."""
+    rows = get_json("https://www.data.act.gov.au/resource/94a5-zqnn.json?$limit=30&$order=datetime%20DESC")
+    latest = {}
+    for r in rows:
+        latest.setdefault(r["name"], r)
+    out = []
+    for name, r in latest.items():
+        age = datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(hours=11) - datetime.fromisoformat(r["datetime"][:19])
+        if age > timedelta(hours=8):
+            continue
+        f = lambda k, mult=1: None if r.get(k) in (None, "") else round(float(r[k]) * mult, 2)
+        pm25 = f("pm2_5_1_hr") or f("pm2_5")
+        out.append(station("act-" + name.lower(), name, "Canberra", "ACT", float(r["gps"]["latitude"]), float(r["gps"]["longitude"]),
+                           {"pm25": pm25, "pm10": f("pm10_1_hr") or f("pm10"), "no2": f("no2", 100), "o3": f("o3_1hr", 100), "co": f("co")},
+                           r["datetime"][11:16] + ", " + r["datetime"][:10], "ACT Health"))
+    return out
+
+
+def fetch_tas():
+    """EPA Tasmania BLANkET network: PM2.5/PM10 every 10 minutes (indicative)."""
+    text = get("https://epa.tas.gov.au/air/live/epa_tas_latest_particle_data.txt").decode("latin1")
+    out = []
+    for line in text.splitlines():
+        if line.startswith("#") or not line.strip():
+            continue
+        p = [x.strip() for x in line.split(",")]
+        if len(p) < 8 or p[2] == "-99":
+            continue
+        try:
+            pm25, pm10, lat, lon = float(p[2]), float(p[3]), float(p[4]), float(p[5])
+        except ValueError:
+            continue
+        hhmm = p[1].zfill(6)
+        out.append(station("tas-" + p[0].lower(), p[7], "Tasmania", "TAS", lat, lon, {"pm25": pm25, "pm10": pm10},
+                           f"{hhmm[:2]}:{hhmm[2:4]} AEST", "EPA Tasmania"))
+    return out
+
+
+def near(lat, lon, pts, km):
+    return any(((lat - p["lat"]) * 111) ** 2 + ((lon - p["lon"]) * 111 * 0.85) ** 2 < km * km for p in pts)
+
+
 # --- Open-Meteo model --------------------------------------------------------
 def fetch_model(places):
     q = {
@@ -407,7 +486,20 @@ def main():
         status["nsw"] = {"ok": False, "error": str(e)[:200]}
         print("NSW EPA failed:", e, file=sys.stderr)
 
-    places = MODEL_PLACES + ([] if stations else NSW_FALLBACK)
+    for st in stations:
+        st["network"] = "NSW EPA"
+    for key, fn in (("qld", fetch_qld), ("act", fetch_act), ("tas", fetch_tas)):
+        try:
+            got = fn()
+            stations += got
+            status[key] = {"ok": True, "count": len(got)}
+        except Exception as e:
+            status[key] = {"ok": False, "error": str(e)[:200]}
+            print(key, "failed:", e, file=sys.stderr)
+
+    # Model estimates only where there's no real station nearby
+    places = [p for p in MODEL_PLACES + ([] if any(s["state"] == "NSW" for s in stations) else NSW_FALLBACK)
+              if not near(p[2], p[3], stations, 30)]
     try:
         model = fetch_model(places)
         status["model"] = {"ok": True, "count": len(model), "as_of": model[0].get("time_utc") if model else None}
