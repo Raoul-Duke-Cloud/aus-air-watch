@@ -1,0 +1,64 @@
+name: Live data
+
+# GitHub runs frequent schedules late, sometimes hours late, so one run loops for about 5.5 hours:
+# grid data every 5 minutes, air/fire/methane every hour. A new run is requested every 30 minutes and
+# waits its turn, so there's always one going.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore the published data
+        run: |
+          mkdir -p out
+          if git fetch -q --depth=1 origin live; then
+            for f in $(git ls-tree --name-only origin/live); do git show "origin/live:$f" > "out/$f"; done
+          fi
+          ls out
+
+      - name: Fetch and publish in a loop
+        env:
+          REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: |
+          set +e
+          publish() {
+            rm -rf pub && cp -r out pub && cd pub && rm -rf .git
+            git init -q -b live
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A && git commit -q -m "Live data $(date -u +%Y-%m-%dT%H:%MZ)" && git push -qf "$REPO_URL" live
+            cd ..
+          }
+          air_started=0
+          end=$((SECONDS + 19800))
+          while [ $SECONDS -lt $end ]; do
+            python3 scripts/fetch_nem.py --prev out/nem.json --out out
+            # Air quality hourly, in the background (the NSW feed is slow); copied in when done
+            if [ -f air.done ]; then cp air_tmp/*.json out/ && rm -f air.done; fi
+            if [ $((SECONDS - air_started)) -ge 3600 ] || [ $air_started -eq 0 ]; then
+              if [ ! -f air.running ]; then
+                air_started=$SECONDS
+                rm -rf air_tmp && mkdir air_tmp && cp out/*.json air_tmp/ 2>/dev/null
+                ( touch air.running; AAW_OUT=air_tmp python3 scripts/fetch_data.py > air.log 2>&1; tail -3 air.log; rm -f air.running; touch air.done ) &
+              fi
+            fi
+            publish
+            # next run ~40 s after the next 5-minute mark, when AEMO has published
+            now=$(date +%s); sleep $(( 300 - now % 300 + 40 ))
+          done
+          wait
+          if [ -f air.done ]; then cp air_tmp/*.json out/ && publish; fi

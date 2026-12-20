@@ -9,6 +9,7 @@ Outputs (in site/data/):
 """
 
 import json
+import os
 import re
 import sys
 import time
@@ -19,7 +20,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "site" / "data"
+OUT = Path(os.environ.get("AAW_OUT") or Path(__file__).resolve().parent.parent / "site" / "data")
 UA = {"User-Agent": "aus-air-watch/1.0 (open data dashboard)"}
 
 # --- Air quality categories -------------------------------------------------

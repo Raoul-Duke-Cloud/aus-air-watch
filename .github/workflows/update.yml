@@ -1,8 +1,8 @@
-name: Update data and deploy
+name: Deploy site
 
+# Publishes the page itself when the code changes. The data lives on the `live` branch,
+# kept fresh by live.yml, and the page reads it from raw.githubusercontent.com.
 on:
-  schedule:
-    - cron: "20 * * * *"   # every hour, 20 min past (NSW publishes hourly averages shortly after the hour)
   push:
     branches: [main]
   workflow_dispatch:
@@ -19,24 +19,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      # Start from the currently published data, so a source that is down keeps its last good copy
-      - name: Restore last published data
-        run: |
-          mkdir -p site/data
-          base="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/data"
-          for f in air methane fires meta grid; do curl -sfL "$base/$f.json" -o "site/data/$f.json" || rm -f "site/data/$f.json"; done
-
-      - name: Fetch live data
-        run: python scripts/fetch_data.py
-
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

@@ -702,9 +702,13 @@
   }
 
   // ---------- load ----------
+  // On GitHub Pages the data lives on the repo's `live` branch, refreshed by a GitHub Action
+  const DATA = location.hostname.endsWith("github.io")
+    ? `https://raw.githubusercontent.com/${location.hostname.split(".")[0]}/${location.pathname.split("/")[1]}/live/`
+    : "data/";
   async function loadJSON(name) {
     try {
-      const r = await fetch(`data/${name}.json?t=${Math.floor(Date.now() / 6e5)}`);
+      const r = await fetch(`${DATA}${name}.json?t=${Math.floor(Date.now() / 6e5)}`);
       if (!r.ok) throw new Error(r.status);
       return await r.json();
     } catch (e) {

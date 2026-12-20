@@ -35,9 +35,10 @@ Double-click `start.bat` (needs Python 3). It fetches fresh data, then opens htt
 
 ## How the website stays live
 
-- `.github/workflows/update.yml` runs every hour: `scripts/fetch_data.py` writes `site/data/*.json`, then the `site/` folder is published to GitHub Pages.
-- `.github/workflows/nem.yml` runs every 5 minutes: `scripts/fetch_nem.py` writes `nem.json` and `nem_stations.json` to the `live` branch, which the page reads from raw.githubusercontent.com. That branch is a single commit, replaced each run.
-- `scripts/build_stations.py` (run by hand now and then) refreshes `reference/station_locations.json`, the map positions of power stations.
+- `.github/workflows/live.yml` keeps one job running at all times. GitHub runs frequent schedules late, so each run loops for about 5.5 hours. It runs `scripts/fetch_nem.py` every 5 minutes and `scripts/fetch_data.py` every hour, then force-pushes all the JSON to the `live` branch. That branch is a single commit, so the repo doesn't grow. A new run is queued every 30 minutes, so the next one starts as soon as the last finishes.
+- The page reads its data from that branch via raw.githubusercontent.com. Run locally, it reads `site/data/`.
+- `.github/workflows/update.yml` publishes the `site/` folder to GitHub Pages when the code changes.
+- `scripts/build_stations.py` (run by hand now and then) refreshes `reference/station_locations.json` and `reference/wa_facilities.json`, the map positions of power stations.
 
 ## Files
 
