@@ -1,0 +1,46 @@
+{
+ "generated": "2026-12-26T21:02:03+00:00",
+ "sources": {
+  "nsw": {
+   "ok": true,
+   "count": 54,
+   "as_of": "2026-12-27 06:00 local"
+  },
+  "qld": {
+   "ok": true,
+   "count": 41
+  },
+  "act": {
+   "ok": true,
+   "count": 3
+  },
+  "tas": {
+   "ok": true,
+   "count": 34
+  },
+  "model": {
+   "ok": true,
+   "count": 26,
+   "as_of": "2026-12-26T21:00"
+  },
+  "grid": {
+   "ok": true,
+   "as_of": "2026-12-26T21:00"
+  },
+  "methane": {
+   "ok": true,
+   "count": 418
+  },
+  "hotspots": {
+   "ok": true,
+   "count": 2272
+  },
+  "incidents": {
+   "ok": true,
+   "count": 20
+  }
+ },
+ "gibs_dates": {
+  "fires": "2026-12-26"
+ }
+}
